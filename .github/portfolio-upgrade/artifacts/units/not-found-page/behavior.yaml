@@ -1,0 +1,16 @@
+unit: not-found-page
+side_effects: []
+branches:
+  - source_loc: "src/App.tsx:21"
+    condition: "No declared route matches the current pathname."
+    behavior: "Render a not-found message and a link back to /."
+    must_preserve: true
+error_paths:
+  - source_loc: "src/App.tsx:21"
+    trigger: "Visitor opens an unknown route."
+    outcome: "Render the not-found page; the route remains client-side."
+    contract: "No server-generated HTTP 404 is configured by the current SPA."
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary: null

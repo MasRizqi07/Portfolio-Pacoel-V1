@@ -1,0 +1,738 @@
+metadata:
+  generated: "2026-12-13"
+  source_tasks: ".github/portfolio-upgrade/plan.md"
+  last_updated: "2026-12-13"
+
+summary:
+  total_tasks: 37
+  completed_tasks: 35
+  in_progress_tasks: 0
+  pending_tasks: 2
+  completion_percentage: 94.6
+
+tasks:
+  - task_id: "T001"
+    description: "Run baseline quality/security commands"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: ".github/portfolio-upgrade/plan.md"
+          changes: ["Recorded final implementation status and verification blockers."]
+    verification:
+      build_passed: true
+      notes: "Baseline results were captured; final root quality gate passes."
+    upstream_trace:
+      plan_item: "1.1"
+      requirements: ["REQ-013"]
+      full_trace: "REQ-013 -> Phase-1.1 -> T001 -> .github/portfolio-upgrade/plan.md"
+
+  - task_id: "T002"
+    description: "Create verified Warkop baseline record"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/content/portfolio-defaults.ts"
+          changes: ["Added the one verified Warkop Ya'reh project and reviewed site defaults."]
+    verification:
+      build_passed: true
+      notes: "Included in the passing portfolio rendering tests."
+    upstream_trace:
+      plan_item: "1.1"
+      requirements: ["REQ-006", "REQ-007"]
+      full_trace: "REQ-006 -> Phase-1.1 -> T002 -> src/content/portfolio-defaults.ts"
+
+  - task_id: "T003"
+    description: "Test real project and removal of placeholders"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/test/example.test.tsx"
+          changes: ["Asserted the verified Warkop project links and absence of sample claims."]
+    verification:
+      build_passed: true
+      notes: "Covered by the 15 passing Vitest tests."
+    upstream_trace:
+      plan_item: "1.1"
+      requirements: ["REQ-006", "REQ-007"]
+      full_trace: "REQ-007 -> Phase-1.1 -> T003 -> src/test/example.test.tsx"
+
+  - task_id: "T004"
+    description: "Add safe environment variable example"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: ".env.example"
+          changes: ["Documented public site identifiers without secrets."]
+        - file: "cms/.env.example"
+          changes: ["Documented owner-supplied Studio identifiers."]
+    verification:
+      build_passed: true
+      notes: "Final secret-pattern scan found no token or credential values."
+    upstream_trace:
+      plan_item: "1.2"
+      requirements: ["REQ-005", "REQ-014"]
+      full_trace: "REQ-014 -> Phase-1.2 -> T004 -> .env.example"
+
+  - task_id: "T005"
+    description: "Add compatible Sanity packages"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "package.json"
+          changes: ["Added Sanity client/image dependencies and patched root dependency versions."]
+        - file: "cms/package.json"
+          changes: ["Isolated Sanity 6.28.2 and React 19 Studio dependencies."]
+        - file: "package-lock.json"
+          changes: ["Updated the root lockfile."]
+        - file: "cms/package-lock.json"
+          changes: ["Generated the isolated Studio lockfile."]
+    verification:
+      build_passed: true
+      notes: "Root install/audit and Studio typecheck completed."
+    upstream_trace:
+      plan_item: "2.1"
+      requirements: ["REQ-002", "REQ-005"]
+      full_trace: "REQ-005 -> Phase-2.1 -> T005 -> package.json and cms/package.json"
+
+  - task_id: "T006"
+    description: "Define TypeScript content contracts"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/features/portfolio-content/content-types.ts"
+          changes: ["Added bounded runtime validation and optional media/contact fields."]
+    verification:
+      build_passed: true
+      notes: "Malformed content, URLs, image alt, ordering, and duplicate slugs are tested."
+    upstream_trace:
+      plan_item: "2.1"
+      requirements: ["REQ-004", "REQ-008"]
+      full_trace: "REQ-004 -> Phase-2.1 -> T006 -> src/features/portfolio-content/content-types.ts"
+
+  - task_id: "T007"
+    description: "Add CMS document schemas"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "cms/schemas/"
+          changes: ["Added site settings, project, experience, skill-group, and shared field rules."]
+    verification:
+      build_passed: true
+      notes: "Studio typecheck passes; live validation awaits owner configuration."
+    upstream_trace:
+      plan_item: "2.1"
+      requirements: ["REQ-002", "REQ-004"]
+      full_trace: "REQ-004 -> Phase-2.1 -> T007 -> cms/schemas/"
+
+  - task_id: "T008"
+    description: "Configure separate Studio"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "cms/sanity.config.ts"
+          changes: ["Registered schemas and editor structure."]
+        - file: "cms/configuration.ts"
+          changes: ["Validated owner-provided project and dataset values."]
+        - file: "package.json"
+          changes: ["Added root Studio helper scripts."]
+    verification:
+      build_passed: true
+      notes: "CMS TypeScript check passes without live identifiers."
+    upstream_trace:
+      plan_item: "2.1"
+      requirements: ["REQ-002", "REQ-005"]
+      full_trace: "REQ-005 -> Phase-2.1 -> T008 -> cms/sanity.config.ts"
+
+  - task_id: "T009"
+    description: "Configure public read client"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/features/portfolio-content/sanity-client.ts"
+          changes: ["Validated public configuration without loading credentials or a write client."]
+    verification:
+      build_passed: true
+      notes: "Missing/partial/invalid environment cases are covered by unit tests."
+    upstream_trace:
+      plan_item: "2.2"
+      requirements: ["REQ-005", "REQ-008"]
+      full_trace: "REQ-005 -> Phase-2.2 -> T009 -> src/features/portfolio-content/sanity-client.ts"
+
+  - task_id: "T010"
+    description: "Add GROQ query and image URL builder"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/features/portfolio-content/portfolio-query.ts"
+          changes: ["Added bounded published-only query, validation, and image URL construction."]
+    verification:
+      build_passed: true
+      notes: "CMS query module and client are lazy-loaded when public identifiers exist."
+    upstream_trace:
+      plan_item: "2.2"
+      requirements: ["REQ-003", "REQ-004"]
+      full_trace: "REQ-003 -> Phase-2.2 -> T010 -> src/features/portfolio-content/portfolio-query.ts"
+
+  - task_id: "T011"
+    description: "Add typed React Query hook"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/features/portfolio-content/use-portfolio-content.ts"
+          changes: ["Added typed unconfigured, loading, ready, and error states."]
+    verification:
+      build_passed: true
+      notes: "Covered by the passing root typecheck and CMS state tests."
+    upstream_trace:
+      plan_item: "2.2"
+      requirements: ["REQ-008", "REQ-009"]
+      full_trace: "REQ-008 -> Phase-2.2 -> T011 -> src/features/portfolio-content/use-portfolio-content.ts"
+
+  - task_id: "T012"
+    description: "Test CMS absent/empty/failure cases"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/features/portfolio-content/portfolio-query.test.ts"
+          changes: ["Tested configuration, malformed records, duplicate slugs, and validation."]
+        - file: "src/test/cms-state.test.tsx"
+          changes: ["Tested fallback and visible CMS failure state."]
+    verification:
+      build_passed: true
+      test_results:
+        command: "npm run check"
+        passed: 19
+        failed: 0
+        skipped: 0
+        failures: []
+    upstream_trace:
+      plan_item: "2.2"
+      requirements: ["REQ-008", "REQ-009"]
+      full_trace: "REQ-008 -> Phase-2.2 -> T012 -> CMS state/query tests"
+
+  - task_id: "T013"
+    description: "Verify compatibility and build"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "package.json"
+          changes: ["Kept the public app on React 18/Vite 7 and defined a combined check script."]
+    verification:
+      build_passed: true
+      notes: "Root production build and Studio typecheck pass."
+    upstream_trace:
+      plan_item: "2.1"
+      requirements: ["REQ-013"]
+      full_trace: "REQ-013 -> Phase-2.1 -> T013 -> npm run check"
+
+  - task_id: "T014"
+    description: "Assemble Studio schema and editor structure"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "cms/sanity.config.ts"
+          changes: ["Assembled settings, project, experience, and skill-group schemas."]
+    verification:
+      build_passed: true
+      notes: "CMS TypeScript check passes."
+    upstream_trace:
+      plan_item: "3.1"
+      requirements: ["REQ-002"]
+      full_trace: "REQ-002 -> Phase-3.1 -> T014 -> cms/sanity.config.ts"
+
+  - task_id: "T015"
+    description: "Test schema validation"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/test/cms-schemas.test.ts"
+          changes: ["Tested required project data, safe URLs, image alt, visibility filtering, ordering, and duplicate slugs."]
+        - file: "src/features/portfolio-content/portfolio-query.test.ts"
+          changes: ["Kept Studio configuration coverage separate from content-schema tests."]
+    verification:
+      build_passed: true
+      notes: "Covered by 19 passing unit tests."
+    upstream_trace:
+      plan_item: "3.1"
+      requirements: ["REQ-004"]
+      full_trace: "REQ-004 -> Phase-3.1 -> T015 -> src/test/cms-schemas.test.ts"
+
+  - task_id: "T016"
+    description: "Protect draft preview boundary"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/features/portfolio-content/portfolio-query.ts"
+          changes: ["Uses the published perspective for all public reads."]
+        - file: "cms/sanity.config.ts"
+          changes: ["Keeps authoring in authenticated Studio."]
+    verification:
+      build_passed: true
+      notes: "No public write token or live draft preview was added."
+    upstream_trace:
+      plan_item: "3.1"
+      requirements: ["REQ-003", "REQ-005"]
+      full_trace: "REQ-003 -> Phase-3.1 -> T016 -> published-only query and authenticated Studio"
+
+  - task_id: "T017"
+    description: "Document owner CMS bootstrap"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: ".github/portfolio-upgrade/README.md"
+          changes: ["Documented Free-plan limits, owner setup, and safe publishing steps."]
+    verification:
+      build_passed: true
+      notes: "Documentation reflects the no-provision/no-publish boundary."
+    upstream_trace:
+      plan_item: "3.1"
+      requirements: ["REQ-014"]
+      full_trace: "REQ-014 -> Phase-3.1 -> T017 -> .github/portfolio-upgrade/README.md"
+
+  - task_id: "T018"
+    description: "Build Studio and inspect bundle"
+    status: "pending"
+    implementation:
+      files_changed: []
+    verification:
+      build_passed: false
+      notes: "Blocked: owner has not supplied a Sanity project ID/dataset; provisioning is not authorized."
+    upstream_trace:
+      plan_item: "3.1"
+      requirements: ["REQ-002", "REQ-003", "REQ-005"]
+      full_trace: "REQ-005 -> Phase-3.1 -> T018 -> awaiting owner-provided Studio identifiers"
+
+  - task_id: "T019"
+    description: "Convert hero/about sections to typed data"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/components/HeroSection.tsx"
+          changes: ["Connected hero copy and profile image to typed settings."]
+        - file: "src/components/AboutSection.tsx"
+          changes: ["Rendered CMS-managed about text and highlights."]
+    verification:
+      build_passed: true
+      notes: "Covered by root typecheck and rendering tests."
+    upstream_trace:
+      plan_item: "4.1"
+      requirements: ["REQ-001", "REQ-002"]
+      full_trace: "REQ-002 -> Phase-4.1 -> T019 -> typed presentation sections"
+
+  - task_id: "T020"
+    description: "Convert skills/experience sections to typed data"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/components/TechStackSection.tsx"
+          changes: ["Rendered ordered skill groups."]
+        - file: "src/components/ExperienceSection.tsx"
+          changes: ["Rendered ordered experience entries."]
+        - file: "src/components/PhilosophySection.tsx"
+          changes: ["Rendered managed principles."]
+    verification:
+      build_passed: true
+      notes: "Covered by root typecheck and section rendering tests."
+    upstream_trace:
+      plan_item: "4.1"
+      requirements: ["REQ-002"]
+      full_trace: "REQ-002 -> Phase-4.1 -> T020 -> typed portfolio sections"
+
+  - task_id: "T021"
+    description: "Connect page to published content hook"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/pages/Index.tsx"
+          changes: ["Connected settings, projects, skills, experience, and metadata to one content view."]
+    verification:
+      build_passed: true
+      notes: "Root checks pass with CMS configuration absent."
+    upstream_trace:
+      plan_item: "4.1"
+      requirements: ["REQ-001", "REQ-008"]
+      full_trace: "REQ-001 -> Phase-4.1 -> T021 -> src/pages/Index.tsx"
+
+  - task_id: "T022"
+    description: "Implement loading/empty/error states"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/pages/Index.tsx"
+          changes: ["Added visible CMS status and reviewed local fallback."]
+        - file: "src/components/ProjectsSection.tsx"
+          changes: ["Added explicit empty project state."]
+    verification:
+      build_passed: true
+      notes: "Fallback, empty, and error states pass unit tests."
+    upstream_trace:
+      plan_item: "4.1"
+      requirements: ["REQ-008", "REQ-009"]
+      full_trace: "REQ-008 -> Phase-4.1 -> T022 -> page and section states"
+
+  - task_id: "T023"
+    description: "Test route and CMS states"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/test/cms-state.test.tsx"
+          changes: ["Tested content hook states."]
+        - file: "src/test/example.test.tsx"
+          changes: ["Tested major page sections and fallback content."]
+    verification:
+      build_passed: true
+      notes: "19 Vitest tests pass."
+    upstream_trace:
+      plan_item: "4.1"
+      requirements: ["REQ-001", "REQ-008", "REQ-009"]
+      full_trace: "REQ-008 -> Phase-4.1 -> T023 -> Vitest state/render tests"
+
+  - task_id: "T024"
+    description: "Render typed CMS project data"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/components/ProjectsSection.tsx"
+          changes: ["Replaced static illustrative cards with typed project records."]
+    verification:
+      build_passed: true
+      notes: "Project rendering tests pass."
+    upstream_trace:
+      plan_item: "5.1"
+      requirements: ["REQ-006", "REQ-007"]
+      full_trace: "REQ-007 -> Phase-5.1 -> T024 -> src/components/ProjectsSection.tsx"
+
+  - task_id: "T025"
+    description: "Add verified project copy and links"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/content/portfolio-defaults.ts"
+          changes: ["Added source-grounded Warkop Ya'reh details and confirmed links."]
+    verification:
+      build_passed: true
+      notes: "Project text and links are asserted by unit tests and manual browser inspection."
+    upstream_trace:
+      plan_item: "5.1"
+      requirements: ["REQ-006"]
+      full_trace: "REQ-006 -> Phase-5.1 -> T025 -> src/content/portfolio-defaults.ts"
+
+  - task_id: "T026"
+    description: "Label and secure external links"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/components/ProjectsSection.tsx"
+          changes: ["Added authentication-required label and safe external-link attributes."]
+    verification:
+      build_passed: true
+      notes: "Manual browser inspection confirms visible labels, destinations, and rel attributes."
+    upstream_trace:
+      plan_item: "5.1"
+      requirements: ["REQ-006"]
+      full_trace: "REQ-006 -> Phase-5.1 -> T026 -> project link rendering"
+
+  - task_id: "T027"
+    description: "Use CMS contact settings without server writes"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/components/ContactSection.tsx"
+          changes: ["Connected public email/social settings and retained mailto handoff."]
+    verification:
+      build_passed: true
+      notes: "Form fields remain browser-only and retain direct email fallback."
+    upstream_trace:
+      plan_item: "6.1"
+      requirements: ["REQ-010", "REQ-015"]
+      full_trace: "REQ-015 -> Phase-6.1 -> T027 -> src/components/ContactSection.tsx"
+
+  - task_id: "T028"
+    description: "Test validation, draft, privacy, and no network write"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/lib/contact-draft.ts"
+          changes: ["Added bounded client-side validation and encoded mailto generation."]
+        - file: "src/lib/contact-draft.test.ts"
+          changes: ["Tested normalization, encoding, and invalid input."]
+        - file: "src/test/example.test.tsx"
+          changes: ["Asserted contact field constraints and privacy copy."]
+    verification:
+      build_passed: true
+      notes: "15 unit tests pass; no contact API or CMS write path exists."
+    upstream_trace:
+      plan_item: "6.1"
+      requirements: ["REQ-010", "REQ-015"]
+      full_trace: "REQ-010 -> Phase-6.1 -> T028 -> contact helper and tests"
+
+  - task_id: "T029"
+    description: "Review semantics, focus, forms, and keyboard"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/components/"
+          changes: ["Reviewed section semantics, labels, focus, and navigation."]
+    verification:
+      build_passed: true
+      notes: "Mobile Lighthouse accessibility score 100; keyboard menu Escape behavior manually verified."
+    upstream_trace:
+      plan_item: "7.1"
+      requirements: ["REQ-011"]
+      full_trace: "REQ-011 -> Phase-7.1 -> T029 -> portfolio semantic/accessibility review"
+
+  - task_id: "T030"
+    description: "Add cross-viewport Playwright tests"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "playwright.config.ts"
+          changes: ["Configured browser test project and local web server."]
+        - file: "tests/e2e/portfolio.spec.ts"
+          changes: ["Added viewport, navigation, and form acceptance tests."]
+    verification:
+      build_passed: true
+      notes: "Manual browser checks report zero horizontal scroll at 320, 390, 480, 768, 1024, and 1440px; local suite remains unrun."
+    upstream_trace:
+      plan_item: "7.2"
+      requirements: ["REQ-011"]
+      full_trace: "REQ-011 -> Phase-7.2 -> T030 -> tests/e2e/portfolio.spec.ts"
+
+  - task_id: "T031"
+    description: "Add reduced-motion and accessibility verification"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/App.tsx"
+          changes: ["Honored the user's reduced-motion preference."]
+        - file: "tests/e2e/portfolio.spec.ts"
+          changes: ["Added reduced-motion and keyboard checks."]
+    verification:
+      build_passed: true
+      notes: "Manual reduced-motion check retained visible content; Lighthouse Accessibility score 100."
+    upstream_trace:
+      plan_item: "7.1"
+      requirements: ["REQ-011"]
+      full_trace: "REQ-011 -> Phase-7.1 -> T031 -> reduced-motion and Lighthouse checks"
+
+  - task_id: "T032"
+    description: "Update verified metadata only"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "index.html"
+          changes: ["Added verified title/description/social metadata without a canonical host."]
+    verification:
+      build_passed: true
+      notes: "Lighthouse SEO score 100."
+    upstream_trace:
+      plan_item: "7.3"
+      requirements: ["REQ-012"]
+      full_trace: "REQ-012 -> Phase-7.3 -> T032 -> index.html"
+
+  - task_id: "T033"
+    description: "Add CI workflow"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: ".github/workflows/ci.yml"
+          changes: ["Added Node setup, locked installs, browser setup, and quality checks."]
+    verification:
+      build_passed: true
+      notes: "Workflow configuration reviewed; local root checks pass."
+    upstream_trace:
+      plan_item: "7.4"
+      requirements: ["REQ-013"]
+      full_trace: "REQ-013 -> Phase-7.4 -> T033 -> .github/workflows/ci.yml"
+
+  - task_id: "T034"
+    description: "Add npm check script"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "package.json"
+          changes: ["Added sequential lint, typecheck, unit, build, and Studio typecheck gate."]
+    verification:
+      build_passed: true
+      notes: "npm run check passes."
+    upstream_trace:
+      plan_item: "7.4"
+      requirements: ["REQ-013"]
+      full_trace: "REQ-013 -> Phase-7.4 -> T034 -> npm run check"
+
+  - task_id: "T035"
+    description: "Document deployment preparation"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: ".github/portfolio-upgrade/README.md"
+          changes: ["Documented host-neutral setup, free-tier constraints, rollback, and smoke checks."]
+    verification:
+      build_passed: true
+      notes: "No provisioning or publishing was performed."
+    upstream_trace:
+      plan_item: "7.5"
+      requirements: ["REQ-014"]
+      full_trace: "REQ-014 -> Phase-7.5 -> T035 -> .github/portfolio-upgrade/README.md"
+
+  - task_id: "T036"
+    description: "Audit changed dependencies"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "package.json"
+          changes: ["Applied compatible root dependency updates and parser override."]
+        - file: "cms/package.json"
+          changes: ["Selected a compatible Sanity 6 release and documented remaining advisories."]
+    verification:
+      build_passed: true
+      notes: "Root npm audit reports zero; CMS retains 18 unresolved transitive advisories (13 moderate, 5 high)."
+    upstream_trace:
+      plan_item: "7.2"
+      requirements: ["REQ-005", "REQ-013"]
+      full_trace: "REQ-013 -> Phase-7.2 -> T036 -> npm audit and documented remediation decision"
+
+  - task_id: "T037"
+    description: "Run final quality and secret checks"
+    status: "pending"
+    implementation:
+      files_changed:
+        - file: ".github/portfolio-upgrade/plan.md"
+          changes: ["Recorded completed validation and remaining blockers."]
+    verification:
+      build_passed: true
+      notes: "Root quality gate and secret scan pass with 19 unit tests. Blocked pending local Playwright run and owner-provided Studio configuration."
+    upstream_trace:
+      plan_item: "7.2"
+      requirements: ["REQ-005", "REQ-008", "REQ-015"]
+      full_trace: "REQ-015 -> Phase-7.6 -> T037 -> awaiting automated browser and live Studio validation"
+
+pending_tasks:
+  - task_id: "T018"
+    description: "Build Studio and inspect bundle"
+    blocked_by: []
+    priority: "P1"
+  - task_id: "T037"
+    description: "Complete final automated browser and live Studio verification"
+    blocked_by: ["T018"]
+    priority: "P1"
+
+untracked_changes: []
+
+traceability_chain:
+  - chain_id: "TRACE-001"
+    requirement: "REQ-001"
+    plan_phase: "Phase-4"
+    plan_item: "4.1"
+    tasks: ["T019", "T021", "T022", "T023"]
+    files: ["src/pages/Index.tsx", "src/components/", "src/test/"]
+    status: "complete"
+  - chain_id: "TRACE-002"
+    requirement: "REQ-002"
+    plan_phase: "Phase-2/Phase-3/Phase-4"
+    plan_item: "2.1"
+    tasks: ["T005", "T007", "T008", "T014", "T018"]
+    files: ["cms/package.json", "cms/schemas/", "cms/sanity.config.ts"]
+    status: "partial"
+  - chain_id: "TRACE-003"
+    requirement: "REQ-003"
+    plan_phase: "Phase-2/Phase-3"
+    plan_item: "2.2"
+    tasks: ["T010", "T016", "T018"]
+    files: ["src/features/portfolio-content/portfolio-query.ts", "cms/sanity.config.ts"]
+    status: "partial"
+  - chain_id: "TRACE-004"
+    requirement: "REQ-004"
+    plan_phase: "Phase-2/Phase-3"
+    plan_item: "2.1"
+    tasks: ["T006", "T007", "T015"]
+    files: ["src/features/portfolio-content/content-types.ts", "cms/schemas/"]
+    status: "complete"
+  - chain_id: "TRACE-005"
+    requirement: "REQ-005"
+    plan_phase: "Phase-2/Phase-3/Phase-7"
+    plan_item: "2.2"
+    tasks: ["T004", "T008", "T009", "T016", "T036"]
+    files: ["cms/sanity.config.ts", "src/features/portfolio-content/sanity-client.ts"]
+    status: "complete"
+  - chain_id: "TRACE-006"
+    requirement: "REQ-006"
+    plan_phase: "Phase-1/Phase-5"
+    plan_item: "5.1"
+    tasks: ["T002", "T025", "T026"]
+    files: ["src/content/portfolio-defaults.ts", "src/components/ProjectsSection.tsx"]
+    status: "complete"
+  - chain_id: "TRACE-007"
+    requirement: "REQ-007"
+    plan_phase: "Phase-1/Phase-5"
+    plan_item: "1.1"
+    tasks: ["T002", "T003", "T024"]
+    files: ["src/content/portfolio-defaults.ts", "src/test/example.test.tsx"]
+    status: "complete"
+  - chain_id: "TRACE-008"
+    requirement: "REQ-008"
+    plan_phase: "Phase-2/Phase-4"
+    plan_item: "4.1"
+    tasks: ["T009", "T011", "T012", "T022", "T023"]
+    files: ["src/features/portfolio-content/", "src/pages/Index.tsx"]
+    status: "complete"
+  - chain_id: "TRACE-009"
+    requirement: "REQ-009"
+    plan_phase: "Phase-2/Phase-4"
+    plan_item: "4.1"
+    tasks: ["T012", "T022", "T023"]
+    files: ["src/components/ProjectsSection.tsx", "src/test/cms-state.test.tsx"]
+    status: "complete"
+  - chain_id: "TRACE-010"
+    requirement: "REQ-010"
+    plan_phase: "Phase-6"
+    plan_item: "6.1"
+    tasks: ["T027", "T028"]
+    files: ["src/components/ContactSection.tsx", "src/lib/contact-draft.ts"]
+    status: "complete"
+  - chain_id: "TRACE-011"
+    requirement: "REQ-011"
+    plan_phase: "Phase-7"
+    plan_item: "7.1"
+    tasks: ["T029", "T030", "T031"]
+    files: ["src/components/", "tests/e2e/portfolio.spec.ts"]
+    status: "partial"
+  - chain_id: "TRACE-012"
+    requirement: "REQ-012"
+    plan_phase: "Phase-7"
+    plan_item: "7.3"
+    tasks: ["T032"]
+    files: ["index.html"]
+    status: "complete"
+  - chain_id: "TRACE-013"
+    requirement: "REQ-013"
+    plan_phase: "Phase-7"
+    plan_item: "7.4"
+    tasks: ["T033", "T034", "T037"]
+    files: [".github/workflows/ci.yml", "package.json"]
+    status: "partial"
+  - chain_id: "TRACE-014"
+    requirement: "REQ-014"
+    plan_phase: "Phase-7"
+    plan_item: "7.5"
+    tasks: ["T004", "T017", "T035"]
+    files: [".env.example", ".github/portfolio-upgrade/README.md"]
+    status: "complete"
+  - chain_id: "TRACE-015"
+    requirement: "REQ-015"
+    plan_phase: "Phase-6/Phase-7"
+    plan_item: "7.6"
+    tasks: ["T027", "T028", "T037"]
+    files: ["src/components/ContactSection.tsx", "src/lib/contact-draft.ts"]
+    status: "partial"
+
+validation:
+  passed: false
+  errors: []
+  warnings:
+    - "Local Playwright suite remains unverified because the Chromium package installation has not completed."
+    - "Sanity live auth/publish validation requires owner-provided project ID and dataset."
+    - "CMS audit retains 18 unresolved transitive advisories."
+  blocking_issues:
+    - "T018: owner-provided Sanity identifiers are unavailable and provisioning is not authorized."
+    - "T037: local Playwright run and live Studio verification remain incomplete."

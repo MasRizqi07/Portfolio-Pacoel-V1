@@ -1,0 +1,30 @@
+unit: portfolio-home
+side_effects:
+  - source_loc: "src/components/ContactSection.tsx:26"
+    effect: "Navigates to a mailto URL containing the visitor-entered name, email, and message."
+    must_preserve: true
+  - source_loc: "src/components/Navbar.tsx"
+    effect: "Navigates to in-page section anchors and opens/closes the responsive navigation."
+    must_preserve: true
+branches:
+  - source_loc: "src/components/ContactSection.tsx:16"
+    condition: "Visitor submits a form that passes native required, email, and length constraints."
+    behavior: "Builds an encoded email draft and exposes a polite status message."
+    must_preserve: true
+  - source_loc: "src/components/ContactSection.tsx:16"
+    condition: "Required form values are missing or fail native constraint validation."
+    behavior: "Submission is blocked and no mailto navigation occurs."
+    must_preserve: true
+  - source_loc: "src/components/Navbar.tsx"
+    condition: "Viewport is below the desktop navigation breakpoint."
+    behavior: "Provides a button-driven mobile menu; choosing a section closes the menu."
+    must_preserve: true
+error_paths:
+  - source_loc: "src/components/ContactSection.tsx:26"
+    trigger: "Visitor device has no configured mail handler."
+    outcome: "The browser cannot complete the mail handoff; contact details remain visible as a direct email link."
+    contract: "No server-side message submission or delivery guarantee."
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary: null

@@ -10,7 +10,16 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+playwright-report
+test-results
+.playwright-mcp
 *.local
+.env
+.env.*
+!.env.example
+cms/.env
+cms/.env.*
+!cms/.env.example
 
 # Editor directories and files
 .vscode/*

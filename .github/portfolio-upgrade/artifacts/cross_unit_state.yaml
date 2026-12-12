@@ -1,0 +1,2 @@
+flows: []
+notes: "No implicit state is passed between the current page units. The contact draft is assembled and handed to the visitor's mail application within the portfolio-home unit."

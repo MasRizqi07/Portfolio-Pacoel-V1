@@ -1,29 +1,28 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Github, Linkedin, Twitter, Mail, MapPin, Send } from "lucide-react";
+import { ArrowUpRight, MapPin, Send } from "lucide-react";
+import type { SiteSettings } from "@/features/portfolio-content/content-types";
+import { buildContactMailto, validateContactDraft } from "@/lib/contact-draft";
+import { getSocialIcon, isExternalHttpLink } from "@/lib/social-links";
 
-const socials = [
-  { icon: Github, href: "https://github.com/MasRizqi07", label: "GitHub" },
-  { icon: Linkedin, href: "https://www.linkedin.com/in/achmad-rizqi-mubarok-1863143a3/", label: "LinkedIn" },
-  { icon: Twitter, href: "https://x.com/paacool07", label: "X / Twitter" },
-  { icon: Mail, href: "mailto:achmadriskim07@gmail.com", label: "Email" },
-];
+interface ContactSectionProps {
+  settings: SiteSettings;
+}
 
-const ContactSection = () => {
+const ContactSection = ({ settings }: ContactSectionProps) => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const name = form.name.trim();
-    const email = form.email.trim();
-    const message = form.message.trim();
-    if (!name || !email || !message) return;
+    const result = validateContactDraft(form);
+    if (!result.success) {
+      setStatus(result.message);
+      return;
+    }
 
-    const subject = encodeURIComponent(`Portfolio contact from ${name}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-    setStatus("Your email app should open with your message ready to send.");
-    window.location.href = `mailto:achmadriskim07@gmail.com?subject=${subject}&body=${body}`;
+    setStatus("Your email app should open with a draft. Review and send it there; this site cannot confirm delivery.");
+    window.location.href = buildContactMailto(settings.contactEmail, result.data);
   };
 
   return (
@@ -40,33 +39,37 @@ const ContactSection = () => {
             <div className="flex flex-col">
               <p className="eyebrow"><span className="size-1.5 rounded-full bg-primary" /> Your next idea starts here</p>
               <h2 className="mt-5 max-w-lg font-display text-4xl font-semibold leading-[1.05] tracking-[-0.06em] text-foreground sm:text-5xl">
-                Let&apos;s make something <span className="text-primary">meaningful.</span>
+                {settings.contactHeading}
               </h2>
               <p className="mt-5 max-w-md leading-7 text-muted-foreground">
-                Have a project in mind, want to collaborate, or just want to say hi? I&apos;d love to hear from you.
+                {settings.contactDescription}
               </p>
 
               <div className="mt-9 flex items-center gap-2 text-sm text-muted-foreground">
                 <MapPin size={16} className="text-primary" />
-                Surabaya, Indonesia
+                {settings.location}
               </div>
-              <a href="mailto:achmadriskim07@gmail.com" className="mt-3 inline-flex w-fit items-center gap-2 text-sm font-medium text-foreground transition-colors duration-300 hover:text-primary">
-                achmadriskim07@gmail.com <ArrowUpRight size={14} />
+              <a href={`mailto:${settings.contactEmail}`} className="mt-3 inline-flex w-fit items-center gap-2 text-sm font-medium text-foreground transition-colors duration-300 hover:text-primary">
+                {settings.contactEmail} <ArrowUpRight size={14} />
               </a>
 
               <div className="mt-auto flex gap-2 pt-8">
-                {socials.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target={social.href.startsWith("mailto:") ? undefined : "_blank"}
-                    rel={social.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                    aria-label={social.label}
-                    className="grid size-11 place-items-center rounded-full border border-border bg-background/40 text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary"
-                  >
-                    <social.icon size={17} />
-                  </a>
-                ))}
+                {settings.socialLinks.map((social) => {
+                  const Icon = getSocialIcon(social.label);
+                  const isExternal = isExternalHttpLink(social.href);
+                  return (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noopener noreferrer" : undefined}
+                      aria-label={social.label}
+                      className="grid size-11 place-items-center rounded-full border border-border bg-background/40 text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary"
+                    >
+                      <Icon size={17} />
+                    </a>
+                  );
+                })}
               </div>
             </div>
 

@@ -1,0 +1,377 @@
+batch_id: "B01"
+completed_tasks:
+  - "T001"
+  - "T002"
+  - "T003"
+  - "T004"
+  - "T005"
+  - "T006"
+  - "T007"
+  - "T008"
+  - "T009"
+  - "T010"
+  - "T011"
+  - "T012"
+  - "T013"
+  - "T014"
+  - "T015"
+  - "T016"
+  - "T017"
+  - "T019"
+  - "T020"
+  - "T021"
+  - "T022"
+  - "T023"
+  - "T024"
+  - "T025"
+  - "T026"
+  - "T027"
+  - "T028"
+  - "T029"
+  - "T030"
+  - "T031"
+  - "T032"
+  - "T033"
+  - "T034"
+  - "T035"
+  - "T036"
+blocked_tasks:
+  - task_id: "T018"
+    reason: "Studio build and live auth/publish validation require the owner-provided Sanity project ID and dataset; project provisioning is not authorized."
+    required_task_ids: []
+  - task_id: "T037"
+    reason: "The local Playwright Chromium install stalled during extraction and was stopped after verification could not progress. The suite remains unrun locally; manual browser checks passed."
+    required_task_ids: []
+files_changed:
+  T001:
+    - file: ".github/portfolio-upgrade/plan.md"
+      change_type: "modified"
+      description: "Recorded completed work and verification blockers."
+  T002:
+    - file: "src/content/portfolio-defaults.ts"
+      change_type: "created"
+      description: "Added reviewed portfolio defaults with the single verified Warkop Ya'reh project."
+  T003:
+    - file: "src/test/example.test.tsx"
+      change_type: "modified"
+      description: "Asserted that placeholders are absent and confirmed project links are labeled."
+  T004:
+    - file: ".env.example"
+      change_type: "created"
+      description: "Documented public site and private Studio environment names without credentials."
+  T005:
+    - file: "package.json"
+      change_type: "modified"
+      description: "Added CMS packages and patched compatible root dependencies."
+    - file: "package-lock.json"
+      change_type: "modified"
+      description: "Updated the root dependency lockfile."
+    - file: "cms/package.json"
+      change_type: "created"
+      description: "Isolated Sanity Studio 6.28.2 and React 19 from the React 18 site."
+    - file: "cms/package-lock.json"
+      change_type: "created"
+      description: "Locked the isolated Studio dependency graph."
+  T006:
+    - file: "src/features/portfolio-content/content-types.ts"
+      change_type: "created"
+      description: "Added bounded runtime schemas and typed CMS content contracts."
+  T007:
+    - file: "cms/schemas/"
+      change_type: "created"
+      description: "Added validated settings, project, experience, and skill-group document schemas."
+  T008:
+    - file: "cms/sanity.config.ts"
+      change_type: "created"
+      description: "Configured provider-authenticated Studio using owner-supplied identifiers."
+    - file: "cms/configuration.ts"
+      change_type: "created"
+      description: "Validated Studio environment values."
+    - file: "cms/.env.example"
+      change_type: "created"
+      description: "Documented private Studio environment names."
+  T009:
+    - file: "src/features/portfolio-content/sanity-client.ts"
+      change_type: "created"
+      description: "Validated public identifiers and kept authoring credentials out of the browser."
+  T010:
+    - file: "src/features/portfolio-content/portfolio-query.ts"
+      change_type: "created"
+      description: "Added bounded published-only query, validation, and image URL handling."
+  T011:
+    - file: "src/features/portfolio-content/use-portfolio-content.ts"
+      change_type: "created"
+      description: "Added typed loading, ready, error, and unconfigured states."
+  T012:
+    - file: "src/features/portfolio-content/portfolio-query.test.ts"
+      change_type: "created"
+      description: "Covered malformed data, duplicate slugs, missing configuration, and validation boundaries."
+    - file: "src/test/cms-state.test.tsx"
+      change_type: "created"
+      description: "Covered public-site fallback and CMS failure states."
+  T013:
+    - file: "package.json"
+      change_type: "modified"
+      description: "Added reproducible root validation scripts."
+  T014:
+    - file: "cms/sanity.config.ts"
+      change_type: "created"
+      description: "Registered all schemas and editor structure."
+  T015:
+    - file: "src/test/cms-schemas.test.ts"
+      change_type: "created"
+      description: "Verified required project data, safe links, image alt text, duplicate slugs, visibility filtering, and ordering."
+    - file: "src/features/portfolio-content/portfolio-query.test.ts"
+      change_type: "modified"
+      description: "Kept configuration-focused Sanity tests separate from schema coverage."
+  T016:
+    - file: "src/features/portfolio-content/portfolio-query.ts"
+      change_type: "modified"
+      description: "Kept reads on the published perspective and lazy-loaded CMS code only when configured."
+  T017:
+    - file: ".github/portfolio-upgrade/README.md"
+      change_type: "created"
+      description: "Documented owner setup, free-tier constraints, and draft boundary."
+  T019:
+    - file: "src/components/HeroSection.tsx"
+      change_type: "modified"
+      description: "Connected hero and about presentation to typed settings."
+    - file: "src/components/AboutSection.tsx"
+      change_type: "modified"
+      description: "Rendered CMS-managed about content."
+  T020:
+    - file: "src/components/TechStackSection.tsx"
+      change_type: "modified"
+      description: "Rendered ordered skill groups."
+    - file: "src/components/ExperienceSection.tsx"
+      change_type: "modified"
+      description: "Rendered ordered experience entries."
+    - file: "src/components/PhilosophySection.tsx"
+      change_type: "modified"
+      description: "Rendered CMS-managed principles and copy."
+  T021:
+    - file: "src/pages/Index.tsx"
+      change_type: "modified"
+      description: "Connected the page to the typed content hook and metadata."
+  T022:
+    - file: "src/pages/Index.tsx"
+      change_type: "modified"
+      description: "Added explicit CMS loading, fallback, and failure messaging."
+    - file: "src/components/ProjectsSection.tsx"
+      change_type: "modified"
+      description: "Added accessible empty-state behavior."
+  T023:
+    - file: "src/test/cms-state.test.tsx"
+      change_type: "created"
+      description: "Verified unconfigured and failed CMS states."
+    - file: "src/test/example.test.tsx"
+      change_type: "modified"
+      description: "Verified portfolio sections, fallback content, and route-facing behavior."
+  T024:
+    - file: "src/components/ProjectsSection.tsx"
+      change_type: "modified"
+      description: "Replaced illustrative cards with typed project records."
+  T025:
+    - file: "src/content/portfolio-defaults.ts"
+      change_type: "created"
+      description: "Added source-grounded Warkop Ya'reh facts and confirmed links."
+  T026:
+    - file: "src/components/ProjectsSection.tsx"
+      change_type: "modified"
+      description: "Marked the admin preview as sign-in required and secured external links."
+  T027:
+    - file: "src/components/ContactSection.tsx"
+      change_type: "modified"
+      description: "Connected CMS contact settings to the privacy-preserving mailto flow."
+  T028:
+    - file: "src/lib/contact-draft.ts"
+      change_type: "created"
+      description: "Validated and encoded browser-only contact drafts."
+    - file: "src/lib/contact-draft.test.ts"
+      change_type: "created"
+      description: "Covered email encoding, normalization, and invalid input."
+  T029:
+    - file: "src/components/"
+      change_type: "modified"
+      description: "Improved accessible labels, navigation, focus, and content semantics."
+    - file: "src/pages/Index.tsx"
+      change_type: "modified"
+      description: "Retained semantic page landmarks and accessible status messaging."
+  T030:
+    - file: "playwright.config.ts"
+      change_type: "modified"
+      description: "Added a supported Playwright test configuration."
+    - file: "tests/e2e/portfolio.spec.ts"
+      change_type: "created"
+      description: "Added viewport, navigation, reduced-motion, and contact validation acceptance checks."
+  T031:
+    - file: "tests/e2e/portfolio.spec.ts"
+      change_type: "modified"
+      description: "Added keyboard Escape and reduced-motion checks."
+    - file: "src/App.tsx"
+      change_type: "modified"
+      description: "Configured motion behavior to respect user reduced-motion preference."
+  T032:
+    - file: "index.html"
+      change_type: "modified"
+      description: "Added verified title, description, social metadata, and robots directives without a guessed domain."
+  T033:
+    - file: ".github/workflows/ci.yml"
+      change_type: "created"
+      description: "Added locked installs, quality checks, and Chromium browser-test workflow."
+  T034:
+    - file: "package.json"
+      change_type: "modified"
+      description: "Added the sequential npm run check gate."
+  T035:
+    - file: ".github/portfolio-upgrade/README.md"
+      change_type: "modified"
+      description: "Added host-neutral setup and deployment preparation guidance."
+  T036:
+    - file: "package.json"
+      change_type: "modified"
+      description: "Upgraded compatible root dependencies and pinned a patched transitive parser."
+    - file: "cms/package.json"
+      change_type: "modified"
+      description: "Selected Sanity 6.28.2 after evaluating audit-safe options."
+    - file: ".github/portfolio-upgrade/README.md"
+      change_type: "modified"
+      description: "Recorded zero root advisories and unresolved Studio CLI advisories."
+upstream_artifacts_consumed:
+  T002:
+    - artifact: ".github/portfolio-upgrade/spec.md"
+      used_for: "Verified content boundaries and the Warkop project requirement."
+    - artifact: "https://github.com/MasRizqi07/warkop-yareh"
+      used_for: "Grounded project description and technology claims in the public README."
+  T005:
+    - artifact: ".github/portfolio-upgrade/artifacts/tech-stack.md"
+      used_for: "Preserved the React 18/Vite 7 public app and isolated React 19 Studio."
+  T019:
+    - artifact: ".github/portfolio-upgrade/artifacts/units/portfolio-home/behavior.yaml"
+      used_for: "Preserved the existing portfolio section behavior and navigation."
+evidence_mapping:
+  T006:
+    - upstream: ".github/portfolio-upgrade/spec.md#REQ-004"
+      output: "src/features/portfolio-content/content-types.ts; src/test/cms-schemas.test.ts"
+      evidence: "Malformed content, URL, image-alt, ordering, and duplicate-slug tests pass."
+  T016:
+    - upstream: ".github/portfolio-upgrade/spec.md#REQ-003"
+      output: "src/features/portfolio-content/portfolio-query.ts"
+      evidence: "Client is configured with published perspective; no write token exists in source."
+  T028:
+    - upstream: ".github/portfolio-upgrade/spec.md#REQ-010"
+      output: "src/lib/contact-draft.ts"
+      evidence: "Unit tests verify normalized encoded mailto draft and invalid input handling."
+  T030:
+    - upstream: ".github/portfolio-upgrade/spec.md#SC-004"
+      output: "tests/e2e/portfolio.spec.ts"
+      evidence: "Manual browser checks report zero horizontal scroll at all six specified widths; local suite awaits Chromium."
+traceability:
+  - requirement: "REQ-001"
+    plan_item: "4.1"
+    task: "T021"
+    files: ["src/pages/Index.tsx", "src/App.tsx"]
+    status: "completed"
+  - requirement: "REQ-002"
+    plan_item: "2.1"
+    task: "T007"
+    files: ["cms/schemas/", "cms/sanity.config.ts"]
+    status: "partial"
+  - requirement: "REQ-003"
+    plan_item: "2.2"
+    task: "T016"
+    files: ["src/features/portfolio-content/portfolio-query.ts", "src/features/portfolio-content/sanity-client.ts"]
+    status: "partial"
+  - requirement: "REQ-004"
+    plan_item: "2.1"
+    task: "T015"
+    files: ["cms/schemas/", "src/test/cms-schemas.test.ts"]
+    status: "completed"
+  - requirement: "REQ-005"
+    plan_item: "2.2"
+    task: "T009"
+    files: ["src/features/portfolio-content/sanity-client.ts", "cms/sanity.config.ts"]
+    status: "completed"
+  - requirement: "REQ-006"
+    plan_item: "5.1"
+    task: "T025"
+    files: ["src/content/portfolio-defaults.ts", "src/components/ProjectsSection.tsx"]
+    status: "completed"
+  - requirement: "REQ-007"
+    plan_item: "5.1"
+    task: "T003"
+    files: ["src/content/portfolio-defaults.ts", "src/test/example.test.tsx"]
+    status: "completed"
+  - requirement: "REQ-008"
+    plan_item: "4.1"
+    task: "T022"
+    files: ["src/pages/Index.tsx", "src/test/cms-state.test.tsx"]
+    status: "completed"
+  - requirement: "REQ-009"
+    plan_item: "4.1"
+    task: "T022"
+    files: ["src/components/ProjectsSection.tsx", "src/test/example.test.tsx"]
+    status: "completed"
+  - requirement: "REQ-010"
+    plan_item: "6.1"
+    task: "T028"
+    files: ["src/lib/contact-draft.ts", "src/components/ContactSection.tsx"]
+    status: "completed"
+  - requirement: "REQ-011"
+    plan_item: "7.1"
+    task: "T031"
+    files: ["src/components/", "tests/e2e/portfolio.spec.ts"]
+    status: "partial"
+  - requirement: "REQ-012"
+    plan_item: "7.3"
+    task: "T032"
+    files: ["index.html"]
+    status: "completed"
+  - requirement: "REQ-013"
+    plan_item: "7.4"
+    task: "T033"
+    files: [".github/workflows/ci.yml", "package.json"]
+    status: "completed"
+  - requirement: "REQ-014"
+    plan_item: "7.5"
+    task: "T035"
+    files: [".env.example", ".github/portfolio-upgrade/README.md"]
+    status: "completed"
+  - requirement: "REQ-015"
+    plan_item: "7.6"
+    task: "T028"
+    files: ["src/lib/contact-draft.ts", "src/components/ContactSection.tsx"]
+    status: "completed"
+protocol_violation: false
+errors: []
+warnings:
+  - "T018 live Studio build/auth/publish verification awaits owner-provided project ID and dataset."
+  - "T037 local Playwright suite was not run because Chromium installation stalled during extraction; manual browser checks passed."
+  - "Root audit is clean; CMS audit has 18 unresolved upstream transitive advisories (13 moderate, 5 high)."
+  - "Production build emits two upstream Zod annotation warnings; Rollup removes the comments safely, and no suppression was added."
+  - "Mobile Lighthouse reported Accessibility 100, SEO 100, Best Practices 100; Performance was not scored by the available audit."
+test_results:
+  T012:
+    command: "npm run check"
+    passed: 19
+    failed: 0
+    skipped: 0
+    failures: []
+  T030:
+    command: "Manual Playwright browser checks against http://127.0.0.1:8081/"
+    passed: 6
+    failed: 0
+    skipped: 0
+    failures: []
+  T031:
+    command: "Mobile Lighthouse audit and reduced-motion/keyboard browser checks"
+    passed: 3
+    failed: 0
+    skipped: 0
+    failures: []
+  T037:
+    command: "npm run check"
+    passed: 19
+    failed: 0
+    skipped: 0
+    failures: []

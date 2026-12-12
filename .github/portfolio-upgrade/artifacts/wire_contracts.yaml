@@ -1,0 +1,2 @@
+contracts: []
+notes: "The current application has no HTTP/API, database, or messaging contract. External profile/social links and the browser mailto handoff are UI links, not service contracts. Planned Sanity read queries are new contracts and are specified in the portfolio upgrade plan."

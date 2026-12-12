@@ -1,0 +1,20 @@
+modules:
+  - name: app-shell
+    kind: config
+    source_loc: "src/App.tsx:10"
+    used_by_units:
+      - portfolio-home
+      - not-found-page
+    fields:
+      - name: route-table
+        type: "React Router routes for / and *"
+      - name: query-client-provider
+        type: "TanStack QueryClientProvider"
+      - name: motion-configuration
+        type: "Framer Motion reducedMotion=user configuration"
+      - name: notification-providers
+        type: "Radix toast and Sonner toaster providers"
+    god_class: false
+    split_candidate: false
+    migration_strategy: wrap
+    notes: "Shared root composition. Keep external route registration and global providers stable while adding the CMS editor as a separately deployable Studio."

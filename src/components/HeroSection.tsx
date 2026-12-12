@@ -1,8 +1,14 @@
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowRight, ArrowUpRight, Github, Mail } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import profilePhoto from "@/assets/profile-photo.jpg";
+import type { SiteSettings } from "@/features/portfolio-content/content-types";
+import { getSocialIcon, isExternalHttpLink } from "@/lib/social-links";
 
-const HeroSection = () => {
+interface HeroSectionProps {
+  settings: SiteSettings;
+}
+
+const HeroSection = ({ settings }: HeroSectionProps) => {
   return (
     <section className="relative flex min-h-[min(900px,100svh)] items-center overflow-hidden px-5 pb-20 pt-32 sm:px-8 sm:pb-24 lg:pt-36">
       <div className="pointer-events-none absolute -right-36 top-1/4 size-[34rem] rounded-full bg-primary/[0.07] blur-[110px]" />
@@ -18,19 +24,15 @@ const HeroSection = () => {
               <span className="absolute inline-flex size-full rounded-full bg-primary/50" />
               <span className="relative inline-flex size-2 rounded-full bg-primary" />
             </span>
-            Software engineer · Surabaya, Indonesia
+            {settings.heroEyebrow}
           </div>
 
-          <h1 aria-label="Building digital things that matter." className="max-w-3xl text-[clamp(3.2rem,8vw,6.6rem)] font-semibold leading-[0.98] tracking-[-0.075em] text-foreground">
-            Building
-            <br />
-            <span className="text-gradient">digital things</span>
-            <br />
-            that <span className="text-primary">matter.</span>
+          <h1 className="max-w-3xl text-[clamp(3.2rem,8vw,6.6rem)] font-semibold leading-[0.98] tracking-[-0.075em] text-foreground">
+            {settings.heroHeadline}
           </h1>
 
           <p className="max-w-xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-            I&apos;m <span className="font-medium text-foreground">Achmad Rizqi Mubarok</span> — a software engineer and informatics engineering student shaping thoughtful, scalable web experiences from idea to interface.
+            {settings.heroDescription}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -48,14 +50,24 @@ const HeroSection = () => {
             </a>
           </div>
 
-          <div className="flex items-center gap-4 pt-2 text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-muted-foreground">
             <span className="font-medium text-foreground/80">Find me on</span>
-            <a href="https://github.com/MasRizqi07" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="inline-flex items-center gap-1.5 transition-colors hover:text-primary">
-              <Github size={14} /> GitHub <ArrowUpRight size={12} />
-            </a>
-            <a href="mailto:achmadriskim07@gmail.com" aria-label="Send email" className="inline-flex items-center gap-1.5 transition-colors hover:text-primary">
-              <Mail size={14} /> Email <ArrowUpRight size={12} />
-            </a>
+            {settings.socialLinks.slice(0, 3).map((social) => {
+              const Icon = getSocialIcon(social.label);
+              const isExternal = isExternalHttpLink(social.href);
+              return (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noopener noreferrer" : undefined}
+                  aria-label={social.label}
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-primary"
+                >
+                  <Icon size={14} /> {social.label} <ArrowUpRight size={12} />
+                </a>
+              );
+            })}
           </div>
         </motion.div>
 
@@ -70,15 +82,15 @@ const HeroSection = () => {
             <div className="absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-primary/20 via-transparent to-accent/10 blur-2xl" />
             <div className="hero-portrait glass-card glow-border relative overflow-hidden rounded-[2rem] p-2">
               <img
-                src={profilePhoto}
-                alt="Achmad Rizqi Mubarok - Software Engineer"
+                src={settings.profileImageUrl ?? profilePhoto}
+                alt={settings.profileImageAlt || `${settings.displayName} — ${settings.role}`}
                 width={1024}
                 height={1024}
                 className="aspect-[4/4.7] w-full rounded-[1.5rem] object-cover object-center"
               />
               <div className="absolute inset-x-2 bottom-2 rounded-b-[1.4rem] bg-gradient-to-t from-background/95 via-background/65 to-transparent px-5 pb-5 pt-16">
-                <p className="font-display text-lg font-semibold text-foreground">Achmad Rizqi Mubarok</p>
-                <p className="mt-1 text-xs text-muted-foreground">Software engineer · Full-stack developer</p>
+                <p className="font-display text-lg font-semibold text-foreground">{settings.displayName}</p>
+                <p className="mt-1 text-xs text-muted-foreground">{settings.role} · {settings.location}</p>
               </div>
             </div>
 
