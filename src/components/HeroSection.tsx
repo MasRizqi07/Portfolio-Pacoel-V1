@@ -1,6 +1,14 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
-import profilePhoto from "@/assets/profile-photo.jpg";
+import profileNightHero from "@/assets/profile-gallery/profile-night-hero.jpg";
+import profileNight1 from "@/assets/profile-gallery/profile-night-1.jpg";
+import profileNight2 from "@/assets/profile-gallery/profile-night-2.jpg";
+import profileNight3 from "@/assets/profile-gallery/profile-night-3.jpg";
+import profileFace1 from "@/assets/profile-gallery/profile-face-1.jpg";
+import profileFace2 from "@/assets/profile-gallery/profile-face-2.jpg";
+import profileFace3 from "@/assets/profile-gallery/profile-face-3.jpg";
+import profileFace9 from "@/assets/profile-gallery/profile-face-9.jpg";
 import type { SiteSettings } from "@/features/portfolio-content/content-types";
 import { getSocialIcon, isExternalHttpLink } from "@/lib/social-links";
 
@@ -8,7 +16,65 @@ interface HeroSectionProps {
   settings: SiteSettings;
 }
 
+const portraitGallery = [
+  {
+    src: profileNightHero,
+    alt: "Achmad Rizqi Mubarok standing in warm backlight against a night backdrop",
+  },
+  {
+    src: profileNight1,
+    alt: "Achmad Rizqi Mubarok at night beside a street sign",
+  },
+  {
+    src: profileNight2,
+    alt: "Achmad Rizqi Mubarok walking at night beside a street sign",
+  },
+  {
+    src: profileNight3,
+    alt: "Achmad Rizqi Mubarok posing beside a street sign at night",
+  },
+  {
+    src: profileFace1,
+    alt: "Portrait of Achmad Rizqi Mubarok in front of a bamboo structure",
+  },
+  {
+    src: profileFace2,
+    alt: "Close portrait of Achmad Rizqi Mubarok outdoors",
+  },
+  {
+    src: profileFace3,
+    alt: "Smiling portrait of Achmad Rizqi Mubarok outdoors",
+  },
+  {
+    src: profileFace9,
+    alt: "Creative portrait of Achmad Rizqi Mubarok in dramatic red light",
+  },
+] as const;
+
 const HeroSection = ({ settings }: HeroSectionProps) => {
+  const reduceMotion = useReducedMotion();
+  const cardRef = useRef<HTMLButtonElement>(null);
+  const [activePortrait, setActivePortrait] = useState(0);
+  const [cardPressed, setCardPressed] = useState(false);
+
+  const updateCardTilt = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (reduceMotion || event.pointerType !== "mouse" || !cardRef.current) return;
+    const bounds = cardRef.current.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    cardRef.current.style.setProperty("--tilt-x", `${y * -7}deg`);
+    cardRef.current.style.setProperty("--tilt-y", `${x * 9}deg`);
+  };
+
+  const resetCardTilt = () => {
+    cardRef.current?.style.setProperty("--tilt-x", "0deg");
+    cardRef.current?.style.setProperty("--tilt-y", "0deg");
+  };
+
+  const selectPortrait = (index: number) => {
+    setActivePortrait(index);
+  };
+
   return (
     <section className="relative flex min-h-[min(900px,100svh)] items-center overflow-hidden px-5 pb-20 pt-32 sm:px-8 sm:pb-24 lg:pt-36">
       <div className="pointer-events-none absolute -right-36 top-1/4 size-[34rem] rounded-full bg-primary/[0.07] blur-[110px]" />
@@ -77,41 +143,113 @@ const HeroSection = ({ settings }: HeroSectionProps) => {
           transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
           className="relative mx-auto w-full max-w-[27rem] lg:mr-3"
         >
-          <div className="relative mx-5 my-6">
-            <div className="orbit-ring" />
-            <div className="absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-primary/20 via-transparent to-accent/10 blur-2xl" />
-            <div className="hero-portrait glass-card glow-border relative overflow-hidden rounded-[2rem] p-2">
-              <img
-                src={settings.profileImageUrl ?? profilePhoto}
-                alt={settings.profileImageAlt || `${settings.displayName} — ${settings.role}`}
-                width={1024}
-                height={1024}
-                className="aspect-[4/4.7] w-full rounded-[1.5rem] object-cover object-center"
-              />
-              <div className="absolute inset-x-2 bottom-2 rounded-b-[1.4rem] bg-gradient-to-t from-background/95 via-background/65 to-transparent px-5 pb-5 pt-16">
-                <p className="font-display text-lg font-semibold text-foreground">{settings.displayName}</p>
-                <p className="mt-1 text-xs text-muted-foreground">{settings.role} · {settings.location}</p>
-              </div>
+          <div className="portrait-stage mx-auto px-2 py-10 sm:px-5 sm:py-12">
+            <div className="lanyard-cord" aria-hidden="true">
+              <span />
+              <span />
+            </div>
+            <div className="lanyard-clips" aria-hidden="true">
+              <span />
+              <span />
+            </div>
+
+            <motion.div
+              drag={reduceMotion ? false : "y"}
+              dragConstraints={{ top: -54, bottom: 54 }}
+              dragElastic={0.16}
+              whileDrag={{ scale: 1.035, rotateZ: 1.2 }}
+              whileTap={{ scale: 0.985 }}
+              transition={{ type: "spring", stiffness: 360, damping: 28 }}
+              className="portrait-card-wrap"
+            >
+              <button
+                ref={cardRef}
+                type="button"
+                className="portrait-card"
+                aria-label={`${cardPressed ? "Close" : "Open"} portrait details for ${settings.displayName}`}
+                aria-expanded={cardPressed}
+                onPointerMove={updateCardTilt}
+                onPointerLeave={resetCardTilt}
+                onClick={() => setCardPressed((pressed) => !pressed)}
+                onKeyDown={(event) => {
+                  if (event.key === "ArrowRight") {
+                    event.preventDefault();
+                    selectPortrait((activePortrait + 1) % portraitGallery.length);
+                  }
+                  if (event.key === "ArrowLeft") {
+                    event.preventDefault();
+                    selectPortrait((activePortrait - 1 + portraitGallery.length) % portraitGallery.length);
+                  }
+                }}
+              >
+                <span className="portrait-card-topline">
+                  <span>PORTFOLIO ID</span>
+                  <span>07 / 24</span>
+                </span>
+                <span className="portrait-card-photo">
+                  <img
+                    src={activePortrait === 0 && settings.profileImageUrl ? settings.profileImageUrl : portraitGallery[activePortrait].src}
+                    alt={activePortrait === 0 && settings.profileImageUrl ? (settings.profileImageAlt || `${settings.displayName} — ${settings.role}`) : portraitGallery[activePortrait].alt}
+                    width={1080}
+                    height={1920}
+                    loading={activePortrait === 0 ? "eager" : "lazy"}
+                    ref={(image) => {
+                      if (image) {
+                        image.setAttribute("fetchpriority", activePortrait === 0 ? "high" : "auto");
+                      }
+                    }}
+                  />
+                </span>
+                <span className="portrait-card-footer">
+                  <span>
+                    <strong>{settings.displayName}</strong>
+                    <small>{settings.role}</small>
+                  </span>
+                  <span className="portrait-card-mark" aria-hidden="true">P/07</span>
+                </span>
+              </button>
+            </motion.div>
+
+            {cardPressed && (
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="portrait-detail"
+                role="status"
+              >
+                {settings.location} <span aria-hidden="true">·</span> Available for thoughtful builds
+              </motion.div>
+            )}
+
+            <div className="portrait-gallery" aria-label="Profile photo gallery">
+              {portraitGallery.map((portrait, index) => (
+                <button
+                  key={portrait.src}
+                  type="button"
+                  className={index === activePortrait ? "portrait-thumbnail is-active" : "portrait-thumbnail"}
+                  aria-label={`Show portrait ${index + 1} of ${portraitGallery.length}`}
+                  aria-pressed={index === activePortrait}
+                  onClick={() => selectPortrait(index)}
+                >
+                  <img
+                    src={portrait.src}
+                    alt=""
+                    width={108}
+                    height={192}
+                    loading="lazy"
+                  />
+                </button>
+              ))}
             </div>
 
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.85 }}
-              className="glass-card absolute -left-7 top-10 flex items-center gap-3 rounded-2xl p-3.5 sm:-left-12"
+              className="portrait-float-note"
             >
-              <span className="grid size-9 place-items-center rounded-xl bg-primary/10 text-primary"><ArrowDown size={17} /></span>
-              <span><span className="block text-xs font-semibold text-foreground">Always learning</span><span className="mt-0.5 block text-[10px] text-muted-foreground">Curious by default</span></span>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 1 }}
-              className="glass-card absolute -bottom-5 -right-5 rounded-2xl p-4 sm:-right-10"
-            >
-              <p className="font-mono text-[10px] text-primary">{"< craft + curiosity />"}</p>
-              <p className="mt-1 text-xs font-medium text-foreground">Made with intention</p>
+              <ArrowDown size={15} aria-hidden="true" />
+              <span>Drag the card</span>
             </motion.div>
           </div>
         </motion.div>

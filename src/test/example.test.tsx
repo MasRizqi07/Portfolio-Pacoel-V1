@@ -68,4 +68,17 @@ describe("portfolio application", () => {
     expect(screen.getByRole("textbox", { name: "Email address" })).toHaveAttribute("maxLength", "254");
     expect(screen.getByRole("textbox", { name: "What's on your mind?" })).toHaveAttribute("minLength", "10");
   });
+
+  it("shows an interactive portrait gallery with all profile photos", () => {
+    render(<App />);
+
+    expect(screen.getByRole("button", { name: "Open portrait details for Achmad Rizqi Mubarok" })).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /Show portrait \d+ of 8/ })).toHaveLength(8);
+
+    fireEvent.click(screen.getByRole("button", { name: "Show portrait 8 of 8" }));
+    expect(screen.getByRole("img", { name: /creative portrait/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Open portrait details for Achmad Rizqi Mubarok" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Surabaya, Indonesia");
+  });
 });
