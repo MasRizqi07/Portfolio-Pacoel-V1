@@ -342,7 +342,95 @@
   pointer-events: none;
 }
 
+.orbit-portfolio .logo,
+.orbit-portfolio .menu,
+.orbit-portfolio .app {
+  display: none !important;
+}
+
 @media (max-width: 479px) {
+  .oh {
+    height: 760px !important;
+  }
+
+  .oh-stage {
+    position: relative !important;
+    width: 100% !important;
+    height: 760px !important;
+    transform: none !important;
+  }
+
+  .oh .h1 {
+    left: 20px !important;
+    right: 20px !important;
+    top: 84px !important;
+  }
+
+  .oh .h1 .l1,
+  .oh .h1 .l2 {
+    font-size: clamp(44px, 13vw, 58px) !important;
+    line-height: 0.95 !important;
+  }
+
+  .oh .sub {
+    left: 24px !important;
+    right: 24px !important;
+    top: 215px !important;
+    font-size: 14px !important;
+    line-height: 21px !important;
+  }
+
+  .oh .btn {
+    position: absolute;
+    left: 24px !important;
+    width: min(272px, calc(100% - 48px)) !important;
+  }
+
+  .oh .go {
+    top: 300px !important;
+  }
+
+  .oh .watch {
+    top: 356px !important;
+  }
+
+  .oh .scene {
+    display: block;
+    left: 50% !important;
+    top: 440px !important;
+    width: 300px !important;
+    height: 300px !important;
+    transform: translateX(-50%) !important;
+  }
+
+  .oh .world,
+  .oh .man {
+    position: absolute;
+  }
+
+  .oh .man {
+    left: 20px !important;
+    top: 0 !important;
+    width: 260px !important;
+    height: 300px !important;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+
+  .oh .ringwrap,
+  .oh .lines,
+  .oh .cardL,
+  .oh .cardR,
+  .oh .badge,
+  .oh .tl-line,
+  .oh .trusted,
+  .oh .avs,
+  .oh .br-star,
+  .oh .br-line,
+  .oh .calm {
+    display: none !important;
+  }
+
   .portrait-stage {
     min-height: 36.5rem;
   }
