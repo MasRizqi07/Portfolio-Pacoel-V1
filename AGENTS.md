@@ -28,6 +28,13 @@ npm run cms:typecheck
 npm run test:e2e
 ```
 
+## Project Documentation
+
+- [DESIGN.md](DESIGN.md): Canonical visual tokens, typography, and WCAG AA+ contrast matrix.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): Content boundary, read-model projections, routing, theming, and accessibility architecture.
+- [docs/CMS-GUIDE.md](docs/CMS-GUIDE.md): Sanity Studio setup, schemas, and 5-file synchronization protocol.
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): Static hosting configuration and SPA rewrite rules.
+
 ## Project-Local Skills
 
 - `.agents/skills/pacoel-portfolio-cms-sync/SKILL.md`: Keep Sanity Studio schemas, Zod validators, GROQ queries, and read-model projections synchronized.

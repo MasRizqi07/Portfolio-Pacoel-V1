@@ -28,6 +28,7 @@ export default defineConfig({
             S.documentTypeListItem("project").title("Projects"),
             S.documentTypeListItem("experience").title("Experience"),
             S.documentTypeListItem("skillGroup").title("Skill groups"),
+            S.documentTypeListItem("note").title("Engineering notes"),
           ]),
     }),
   ],
