@@ -25,7 +25,7 @@ const NotesPreviewSection = ({ settings, notes }: NotesPreviewSectionProps) => {
             </p>
             <Link
               to="/notes"
-              className="inline-flex min-h-[44px] items-center text-sm font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+              className="inline-flex min-h-[44px] items-center text-sm font-semibold text-accent underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-accent"
             >
               Browse all notes
             </Link>

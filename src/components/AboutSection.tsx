@@ -23,7 +23,7 @@ const AboutSection = ({ settings }: AboutSectionProps) => {
             <div className="mt-6">
               <a
                 href="#experience"
-                className="inline-flex min-h-[44px] items-center text-sm font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+                className="inline-flex min-h-[44px] items-center text-sm font-semibold text-accent underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-accent"
               >
                 Review track and leadership
               </a>

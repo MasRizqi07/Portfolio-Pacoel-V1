@@ -8,6 +8,7 @@ import profileNight3 from "@/assets/portraits/profile-night-3.webp";
 import profileFace1 from "@/assets/portraits/profile-face-1.webp";
 import profileFace9 from "@/assets/portraits/profile-face-9.webp";
 import type { SiteSettings } from "@/features/portfolio-content/content-types";
+import { trapFocusOnTab } from "@/lib/focus-trap";
 
 interface HeroSectionProps {
   settings: SiteSettings;
@@ -55,6 +56,7 @@ const HeroSection = ({ settings, projectCount, noteCount }: HeroSectionProps) =>
   const [localTime, setLocalTime] = useState(formatSurabayaTime);
   const inspectButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lightboxRef = useRef<HTMLDivElement>(null);
   const wasLightboxOpenRef = useRef(false);
 
   useEffect(() => {
@@ -76,7 +78,9 @@ const HeroSection = ({ settings, projectCount, noteCount }: HeroSectionProps) =>
     window.requestAnimationFrame(() => closeButtonRef.current?.focus());
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === "Tab") {
+        trapFocusOnTab(event, lightboxRef.current);
+      } else if (event.key === "Escape") {
         setLightboxOpen(false);
       } else if (event.key === "ArrowRight") {
         setActiveIndex((current) => (current + 1) % portraits.length);
@@ -185,7 +189,7 @@ const HeroSection = ({ settings, projectCount, noteCount }: HeroSectionProps) =>
                   type="button"
                   onClick={() => setLightboxOpen(true)}
                   aria-label="Inspect portrait in full view"
-                  className="absolute bottom-3 right-3 inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-md border border-border-strong bg-surface/95 px-3 text-xs font-medium text-foreground transition-colors hover:border-foreground hover:bg-surface"
+                  className="absolute bottom-3 right-3 inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-md border border-border-strong bg-surface px-3 text-xs font-semibold text-foreground shadow-sm transition-colors hover:border-foreground hover:bg-subtle"
                 >
                   <Expand size={14} aria-hidden="true" />
                   <span>Inspect</span>
@@ -227,7 +231,6 @@ const HeroSection = ({ settings, projectCount, noteCount }: HeroSectionProps) =>
                         alt=""
                         width={96}
                         height={96}
-                        loading="lazy"
                         decoding="async"
                         className="size-full object-cover object-top"
                       />
@@ -247,6 +250,7 @@ const HeroSection = ({ settings, projectCount, noteCount }: HeroSectionProps) =>
           onClick={() => setLightboxOpen(false)}
         >
           <div
+            ref={lightboxRef}
             role="dialog"
             aria-modal="true"
             aria-label={`Portrait viewer: ${activePortrait.label}`}

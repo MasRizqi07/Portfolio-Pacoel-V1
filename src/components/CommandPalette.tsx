@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Check, Copy, FileText, FolderKanban, Moon, Search, Sun, X } from "lucide-react";
 import type { PortfolioContent } from "@/features/portfolio-content/content-types";
 import { useTheme } from "@/lib/theme-context";
+import { trapFocusOnTab } from "@/lib/focus-trap";
 
 interface CommandPaletteProps {
   open: boolean;
@@ -25,6 +26,7 @@ const CommandPalette = ({ open, onClose, content }: CommandPaletteProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [copied, setCopied] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
   const items = useMemo<CommandItem[]>(() => {
@@ -122,6 +124,10 @@ const CommandPalette = ({ open, onClose, content }: CommandPaletteProps) => {
   if (!open) return null;
 
   const onKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === "Tab") {
+      trapFocusOnTab(event, dialogRef.current);
+      return;
+    }
     if (event.key === "Escape") {
       event.preventDefault();
       onClose();
@@ -152,6 +158,7 @@ const CommandPalette = ({ open, onClose, content }: CommandPaletteProps) => {
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label="Quick navigation and actions"

@@ -120,17 +120,42 @@ test("navigates across case studies, engineering notes, filters, and styled 404 
   await expect(page).toHaveURL(/\/$/);
 });
 
-test("exposes accessible contact validation without sending visitor data", async ({ page }) => {
+test("exposes accessible contact validation and holds up under 200% text zoom without overflow", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
+
+  // Verify 200% text resize (WCAG 1.4.4) causes zero horizontal overflow on narrow mobile viewport.
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+  });
+  const zoomOverflow = await page.evaluate(() => {
+    const previousScrollY = window.scrollY;
+    window.scrollTo({ left: Number.MAX_SAFE_INTEGER, top: previousScrollY });
+    const offset = window.scrollX;
+    window.scrollTo({ left: 0, top: previousScrollY });
+    return offset;
+  });
+  expect(zoomOverflow, "horizontal overflow at 200% text zoom on 390px viewport").toBe(0);
+
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "";
+  });
+
   const name = page.getByRole("textbox", { name: "Your name" });
   const email = page.getByRole("textbox", { name: "Email address" });
   const message = page.getByRole("textbox", { name: "Project scope or message" });
 
   await name.fill("A visitor");
   await email.fill("not-an-email");
-  await message.fill("A message long enough to pass the length limit.");
+  await message.fill("short");
+  await page.getByRole("button", { name: "Open email draft" }).click();
+
   expect(await email.evaluate((element: HTMLInputElement) => element.checkValidity())).toBe(false);
   expect(await message.evaluate((element: HTMLTextAreaElement) => element.maxLength)).toBe(2000);
+  await expect(page.getByText("Enter a valid email address.").first()).toBeVisible();
+  await expect(page.getByText("Message must be at least 10 characters.")).toBeVisible();
   await expect(
     page.getByText("Submitting opens a prefilled draft in your email app. Nothing is stored on a server."),
   ).toBeVisible();

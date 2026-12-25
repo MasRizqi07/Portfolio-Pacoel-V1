@@ -28,7 +28,7 @@ const ProjectsSection = ({ settings, projects }: ProjectsSectionProps) => {
             </p>
             <Link
               to="/projects"
-              className="inline-flex min-h-[44px] items-center text-sm font-semibold text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
+              className="inline-flex min-h-[44px] items-center text-sm font-semibold text-accent underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-accent"
             >
               View full systems archive
             </Link>

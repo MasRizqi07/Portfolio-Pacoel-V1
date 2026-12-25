@@ -8,8 +8,35 @@ interface ContactSectionProps {
   settings: SiteSettings;
 }
 
+interface FieldErrors {
+  name?: string;
+  email?: string;
+  message?: string;
+}
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const getFieldErrors = (form: { name: string; email: string; message: string }): FieldErrors => {
+  const errors: FieldErrors = {};
+  const name = form.name.trim();
+  const email = form.email.trim();
+  const message = form.message.trim();
+
+  if (!name) errors.name = "Enter your name.";
+  else if (name.length > 80) errors.name = "Name must be 80 characters or fewer.";
+
+  if (!emailPattern.test(email)) errors.email = "Enter a valid email address.";
+  else if (email.length > 254) errors.email = "Email must be 254 characters or fewer.";
+
+  if (message.length < 10) errors.message = "Message must be at least 10 characters.";
+  else if (message.length > 2000) errors.message = "Message must be 2000 characters or fewer.";
+
+  return errors;
+};
+
 const ContactSection = ({ settings }: ContactSectionProps) => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [feedback, setFeedback] = useState<{ kind: "idle" | "error" | "success"; text: string }>({
     kind: "idle",
     text: "",
@@ -38,17 +65,28 @@ const ContactSection = ({ settings }: ContactSectionProps) => {
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
+    const errors = getFieldErrors(form);
+    setFieldErrors(errors);
+
     const result = validateContactDraft(form);
     if (!result.success) {
       setFeedback({ kind: "error", text: result.message });
       return;
     }
 
+    setFieldErrors({});
     setFeedback({
       kind: "success",
       text: "Your email app should open with a prefilled draft. Review and send it there; this site cannot confirm delivery.",
     });
     window.location.href = buildContactMailto(settings.contactEmail, result.data);
+  };
+
+  const updateField = (key: "name" | "email" | "message", value: string) => {
+    setForm((current) => ({ ...current, [key]: value }));
+    if (fieldErrors[key]) {
+      setFieldErrors((current) => ({ ...current, [key]: undefined }));
+    }
   };
 
   return (
@@ -125,6 +163,7 @@ const ContactSection = ({ settings }: ContactSectionProps) => {
           </div>
 
           <form
+            noValidate
             onSubmit={handleSubmit}
             className="rounded-lg border border-border-strong bg-surface p-6 sm:p-8 lg:col-span-7"
           >
@@ -147,11 +186,21 @@ const ContactSection = ({ settings }: ContactSectionProps) => {
                   autoComplete="name"
                   required
                   maxLength={80}
+                  aria-invalid={Boolean(fieldErrors.name)}
+                  aria-describedby={fieldErrors.name ? "contact-name-error" : undefined}
                   value={form.name}
-                  onChange={(event) => setForm({ ...form, name: event.target.value })}
+                  onChange={(event) => updateField("name", event.target.value)}
                   placeholder="Your name"
-                  className="mt-2 min-h-[46px] w-full rounded-md border border-border-strong bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent"
+                  className={`mt-2 min-h-[46px] w-full rounded-md border bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent ${
+                    fieldErrors.name ? "border-status-danger" : "border-border-strong"
+                  }`}
                 />
+                {fieldErrors.name && (
+                  <p id="contact-name-error" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-status-danger">
+                    <AlertCircle size={13} aria-hidden="true" className="shrink-0" />
+                    <span>{fieldErrors.name}</span>
+                  </p>
+                )}
               </div>
 
               <div>
@@ -165,11 +214,21 @@ const ContactSection = ({ settings }: ContactSectionProps) => {
                   autoComplete="email"
                   required
                   maxLength={254}
+                  aria-invalid={Boolean(fieldErrors.email)}
+                  aria-describedby={fieldErrors.email ? "contact-email-error" : undefined}
                   value={form.email}
-                  onChange={(event) => setForm({ ...form, email: event.target.value })}
+                  onChange={(event) => updateField("email", event.target.value)}
                   placeholder="you@domain.com"
-                  className="mt-2 min-h-[46px] w-full rounded-md border border-border-strong bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent"
+                  className={`mt-2 min-h-[46px] w-full rounded-md border bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent ${
+                    fieldErrors.email ? "border-status-danger" : "border-border-strong"
+                  }`}
                 />
+                {fieldErrors.email && (
+                  <p id="contact-email-error" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-status-danger">
+                    <AlertCircle size={13} aria-hidden="true" className="shrink-0" />
+                    <span>{fieldErrors.email}</span>
+                  </p>
+                )}
               </div>
             </div>
 
@@ -189,11 +248,21 @@ const ContactSection = ({ settings }: ContactSectionProps) => {
                 rows={5}
                 minLength={10}
                 maxLength={2000}
+                aria-invalid={Boolean(fieldErrors.message)}
+                aria-describedby={fieldErrors.message ? "contact-message-error" : undefined}
                 value={form.message}
-                onChange={(event) => setForm({ ...form, message: event.target.value })}
+                onChange={(event) => updateField("message", event.target.value)}
                 placeholder="Share project scope, engineering role details, or a technical question..."
-                className="mt-2 w-full resize-y rounded-md border border-border-strong bg-background px-3.5 py-3 text-sm leading-relaxed text-foreground placeholder:text-muted-foreground focus:border-accent"
+                className={`mt-2 w-full resize-y rounded-md border bg-background px-3.5 py-3 text-sm leading-relaxed text-foreground placeholder:text-muted-foreground focus:border-accent ${
+                  fieldErrors.message ? "border-status-danger" : "border-border-strong"
+                }`}
               />
+              {fieldErrors.message && (
+                <p id="contact-message-error" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-status-danger">
+                  <AlertCircle size={13} aria-hidden="true" className="shrink-0" />
+                  <span>{fieldErrors.message}</span>
+                </p>
+              )}
             </div>
 
             <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

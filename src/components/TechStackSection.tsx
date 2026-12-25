@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import type { PortfolioProject, PortfolioSkillGroup, SiteSettings } from "@/features/portfolio-content/content-types";
 import { projectSkillMatrix } from "@/features/portfolio-content/projections";
@@ -11,12 +11,27 @@ interface TechStackSectionProps {
 
 const TechStackSection = ({ settings, skillGroups, projects = [] }: TechStackSectionProps) => {
   const matrix = projectSkillMatrix(skillGroups, projects);
+  const tabKeys = ["all", ...matrix.map((group) => group.title)];
   const [selectedGroup, setSelectedGroup] = useState<string>("all");
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const visibleGroups =
     selectedGroup === "all"
       ? matrix
       : matrix.filter((group) => group.title === selectedGroup);
+
+  const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
+    let nextIndex: number | null = null;
+    if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % tabKeys.length;
+    else if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + tabKeys.length) % tabKeys.length;
+    else if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = tabKeys.length - 1;
+
+    if (nextIndex === null) return;
+    event.preventDefault();
+    setSelectedGroup(tabKeys[nextIndex]);
+    tabRefs.current[nextIndex]?.focus();
+  };
 
   return (
     <section id="tech" aria-labelledby="tech-heading" className="section-band">
@@ -40,41 +55,41 @@ const TechStackSection = ({ settings, skillGroups, projects = [] }: TechStackSec
               aria-label="Filter capability groups"
               className="mt-8 flex flex-wrap gap-2"
             >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={selectedGroup === "all"}
-                onClick={() => setSelectedGroup("all")}
-                className={`min-h-[44px] rounded-full border px-4 text-xs font-semibold transition-colors ${
-                  selectedGroup === "all"
-                    ? "border-accent bg-accent text-accent-foreground"
-                    : "border-border-strong bg-surface text-secondary-foreground hover:border-foreground hover:text-foreground"
-                }`}
-              >
-                All groups ({matrix.length})
-              </button>
-              {matrix.map((group) => {
-                const active = selectedGroup === group.title;
+              {tabKeys.map((key, index) => {
+                const active = selectedGroup === key;
+                const label = key === "all" ? `All groups (${matrix.length})` : key;
                 return (
                   <button
-                    key={group.title}
+                    key={key}
+                    id={`tech-tab-${index}`}
+                    ref={(node) => {
+                      tabRefs.current[index] = node;
+                    }}
                     type="button"
                     role="tab"
+                    tabIndex={active ? 0 : -1}
                     aria-selected={active}
-                    onClick={() => setSelectedGroup(group.title)}
+                    aria-controls="tech-stack-panel"
+                    onClick={() => setSelectedGroup(key)}
+                    onKeyDown={(event) => handleTabKeyDown(event, index)}
                     className={`min-h-[44px] rounded-full border px-4 text-xs font-semibold transition-colors ${
                       active
                         ? "border-accent bg-accent text-accent-foreground"
                         : "border-border-strong bg-surface text-secondary-foreground hover:border-foreground hover:text-foreground"
                     }`}
                   >
-                    {group.title}
+                    {label}
                   </button>
                 );
               })}
             </div>
 
-            <div className="mt-8 divide-y divide-border border-y border-border">
+            <div
+              id="tech-stack-panel"
+              role="tabpanel"
+              aria-labelledby={`tech-tab-${Math.max(0, tabKeys.indexOf(selectedGroup))}`}
+              className="mt-8 divide-y divide-border border-y border-border"
+            >
               {visibleGroups.map((group, groupIndex) => (
                 <div
                   key={group.title}

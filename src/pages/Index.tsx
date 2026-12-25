@@ -8,6 +8,7 @@ import PhilosophySection from "@/components/PhilosophySection";
 import ExperienceSection from "@/components/ExperienceSection";
 import NotesPreviewSection from "@/components/NotesPreviewSection";
 import ContactSection from "@/components/ContactSection";
+import SectionRail from "@/components/SectionRail";
 import { usePortfolioContent } from "@/features/portfolio-content/use-portfolio-content";
 import { projectHomeReadModel } from "@/features/portfolio-content/projections";
 import { applyPageMetadata } from "@/lib/document-meta";
@@ -42,6 +43,7 @@ const Index = () => {
       <ExperienceSection settings={data.settings} experiences={homeModel.experiences} />
       <NotesPreviewSection settings={data.settings} notes={homeModel.recentNotes} />
       <ContactSection settings={data.settings} />
+      <SectionRail />
     </SiteLayout>
   );
 };
