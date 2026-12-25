@@ -1,103 +1,193 @@
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Menu, Moon, Search, Sun, X } from "lucide-react";
+import { useTheme } from "@/lib/theme-context";
 
-const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Tech Stack", href: "#tech" },
-  { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
-];
+interface NavbarProps {
+  onOpenPalette: () => void;
+}
 
-const Navbar = () => {
+const primaryLinks = [
+  { label: "Overview", to: "/", match: (pathname: string) => pathname === "/" },
+  { label: "Case Studies", to: "/projects", match: (pathname: string) => pathname.startsWith("/projects") },
+  { label: "Notes", to: "/notes", match: (pathname: string) => pathname.startsWith("/notes") },
+  { label: "Contact", to: "/#contact", match: () => false },
+] as const;
+
+const Navbar = ({ onOpenPalette }: NavbarProps) => {
+  const { pathname } = useLocation();
+  const { theme, toggleTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
-    if (!isOpen) return;
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsOpen(false);
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      if (wasOpenRef.current) {
+        menuButtonRef.current?.focus();
+      }
+      wasOpenRef.current = false;
+      return;
+    }
+    wasOpenRef.current = true;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
     };
-
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen]);
 
   return (
-    <motion.nav
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      aria-label="Main navigation"
-      className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6"
+    <header
+      className={`sticky top-0 z-40 w-full border-b transition-colors duration-200 ${
+        scrolled
+          ? "sticky-header-scrolled border-border"
+          : "border-transparent bg-background"
+      }`}
     >
-      <div className="container-narrow glass-card flex h-14 items-center justify-between rounded-full px-4 sm:px-6">
-        <a href="#top" aria-label="Pacoel.dev - back to top" className="group flex items-center gap-2 font-display text-sm font-bold tracking-tight text-foreground sm:text-base">
-          <span className="grid size-8 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground transition-transform duration-300 group-hover:rotate-6">P</span>
-          <span>Pacoel<span className="text-primary">.dev</span></span>
-        </a>
+      <div className="monograph-container flex min-h-[68px] items-center justify-between gap-3">
+        <Link
+          to="/"
+          aria-label="Pacoel.dev home"
+          className="inline-flex min-h-[44px] items-center gap-2.5 text-base font-semibold tracking-tight text-foreground transition-colors hover:text-accent"
+        >
+          <span
+            aria-hidden="true"
+            className="grid size-8 place-items-center rounded-sm border border-border-strong bg-surface font-mono text-xs font-medium text-foreground"
+          >
+            P.
+          </span>
+          <span>
+            Pacoel<span className="text-accent">.dev</span>
+          </span>
+        </Link>
 
-        <div className="hidden items-center gap-7 md:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="text-xs font-medium text-muted-foreground transition-colors duration-300 hover:text-foreground"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
+        <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
+          {primaryLinks.map((item) => {
+            const active = item.match(pathname);
+            return (
+              <Link
+                key={item.label}
+                to={item.to}
+                aria-current={active ? "page" : undefined}
+                className={`relative inline-flex min-h-[44px] items-center px-3.5 text-sm transition-colors duration-150 ${
+                  active
+                    ? "font-semibold text-foreground"
+                    : "font-medium text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {item.label}
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-3.5 bottom-1.5 h-[2px] bg-accent"
+                  />
+                )}
+              </Link>
+            );
+          })}
+        </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href="#contact"
-            className="hidden items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-4 py-2 text-xs font-semibold text-primary transition-all duration-300 hover:border-primary/50 hover:bg-primary/15 sm:inline-flex"
-          >
-            Let&apos;s talk <ArrowUpRight size={14} />
-          </a>
           <button
-            onClick={() => setIsOpen(!isOpen)}
             type="button"
-            aria-expanded={isOpen}
-            aria-controls={isOpen ? "mobile-navigation" : undefined}
-            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="grid size-10 place-items-center rounded-full text-foreground transition-colors duration-300 hover:bg-white/5 focus-visible:outline-none md:hidden"
+            onClick={onOpenPalette}
+            aria-label="Open quick navigation (Ctrl+K)"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-md border border-border-strong bg-surface px-3 text-xs font-medium text-secondary-foreground transition-colors duration-150 hover:border-foreground hover:text-foreground"
           >
-            {isOpen ? <X size={18} /> : <Menu size={18} />}
+            <Search size={15} aria-hidden="true" />
+            <span className="hidden sm:inline">Search</span>
+            <kbd className="hidden rounded-sm border border-border bg-subtle px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground lg:inline">
+              Ctrl K
+            </kbd>
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            aria-pressed={theme === "dark"}
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-border-strong bg-surface text-foreground transition-colors duration-150 hover:border-foreground hover:bg-subtle"
+          >
+            {theme === "dark" ? (
+              <Sun size={17} aria-hidden="true" />
+            ) : (
+              <Moon size={17} aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-border-strong bg-surface px-3 text-xs font-semibold text-foreground transition-colors duration-150 hover:bg-subtle md:hidden"
+          >
+            {isOpen ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}
+            <span>{isOpen ? "Close" : "Menu"}</span>
           </button>
         </div>
       </div>
 
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            id="mobile-navigation"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="glass-card container-narrow mt-2 overflow-hidden rounded-3xl md:hidden"
-          >
-            <div className="flex flex-col gap-1 p-3">
-              {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
+      {isOpen && (
+        <div
+          id="mobile-navigation"
+          className="border-t border-border bg-surface shadow-overlay md:hidden"
+        >
+          <nav aria-label="Mobile navigation" className="monograph-container flex flex-col gap-1 py-4">
+            {primaryLinks.map((item) => {
+              const active = item.match(pathname);
+              return (
+                <Link
+                  key={item.label}
+                  to={item.to}
+                  aria-current={active ? "page" : undefined}
                   onClick={() => setIsOpen(false)}
-                  className="rounded-xl px-4 py-3 text-sm text-muted-foreground transition-colors duration-300 hover:bg-white/5 hover:text-foreground"
+                  className={`flex min-h-[48px] items-center justify-between rounded-md px-4 text-base transition-colors ${
+                    active
+                      ? "bg-subtle font-semibold text-foreground"
+                      : "font-medium text-secondary-foreground hover:bg-subtle hover:text-foreground"
+                  }`}
                 >
-                  {link.label}
-                </a>
-              ))}
-              <a href="#contact" onClick={() => setIsOpen(false)} className="mt-1 flex items-center justify-between rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground">
-                Start a conversation <ArrowUpRight size={16} />
-              </a>
+                  <span>{item.label}</span>
+                  {active && (
+                    <span className="font-mono text-xs uppercase tracking-wider text-accent">
+                      Current
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
+            <div className="mt-2 border-t border-border pt-3">
+              <Link
+                to="/#contact"
+                onClick={() => setIsOpen(false)}
+                className="btn-primary w-full"
+              >
+                Start a project inquiry
+              </Link>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+          </nav>
+        </div>
+      )}
+    </header>
   );
 };
 

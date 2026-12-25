@@ -1,8 +1,9 @@
-import { ExternalLink, Github, Linkedin, Mail, Twitter, type LucideIcon } from "lucide-react";
+import { ExternalLink, Github, Instagram, Linkedin, Mail, Twitter, type LucideIcon } from "lucide-react";
 
 const socialIcons: Record<string, LucideIcon> = {
   github: Github,
   linkedin: Linkedin,
+  instagram: Instagram,
   email: Mail,
   twitter: Twitter,
   x: Twitter,

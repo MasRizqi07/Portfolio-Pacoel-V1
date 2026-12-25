@@ -1,67 +1,129 @@
-import { motion } from "framer-motion";
-import { Braces, Code2, Database, PanelsTopLeft, Wrench, type LucideIcon } from "lucide-react";
-import type { SiteSettings, PortfolioSkillGroup } from "@/features/portfolio-content/content-types";
-
-const categoryIcons: Record<string, LucideIcon> = {
-  frontend: PanelsTopLeft,
-  backend: Braces,
-  database: Database,
-  "tools & design": Wrench,
-};
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import type { PortfolioProject, PortfolioSkillGroup, SiteSettings } from "@/features/portfolio-content/content-types";
+import { projectSkillMatrix } from "@/features/portfolio-content/projections";
 
 interface TechStackSectionProps {
   settings: SiteSettings;
   skillGroups: PortfolioSkillGroup[];
+  projects?: PortfolioProject[];
 }
 
-const TechStackSection = ({ settings, skillGroups }: TechStackSectionProps) => {
+const TechStackSection = ({ settings, skillGroups, projects = [] }: TechStackSectionProps) => {
+  const matrix = projectSkillMatrix(skillGroups, projects);
+  const [selectedGroup, setSelectedGroup] = useState<string>("all");
+
+  const visibleGroups =
+    selectedGroup === "all"
+      ? matrix
+      : matrix.filter((group) => group.title === selectedGroup);
+
   return (
-    <section id="tech" className="section-padding">
-      <div className="container-narrow">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <p className="eyebrow"><span className="size-1.5 rounded-full bg-primary" /> Tools of the trade</p>
-          <h2 className="section-title">{settings.skillsHeading}</h2>
-          <p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">
+    <section id="tech" aria-labelledby="tech-heading" className="section-band">
+      <div className="monograph-container">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="section-index">04 / CAPABILITIES &amp; STACK</p>
+            <h2 id="tech-heading" className="display-section mt-3 text-foreground">
+              {settings.skillsHeading}
+            </h2>
+          </div>
+          <p className="text-sm leading-relaxed text-secondary-foreground lg:col-span-5">
             {settings.skillsDescription}
           </p>
-        </motion.div>
-
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {skillGroups.map((cat, ci) => {
-            const Icon = categoryIcons[cat.title.toLowerCase()] ?? Code2;
-            return (
-            <motion.div
-              key={cat.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.5, delay: ci * 0.08 }}
-              className="glass-card glow-hover min-h-[17rem] p-6"
-            >
-              <div className="flex items-start justify-between">
-                <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary"><Icon size={19} /></span>
-                <span className="font-mono text-[10px] tracking-widest text-muted-foreground/60">0{ci + 1}</span>
-              </div>
-              <h3 className="mt-7 font-display text-lg font-semibold text-foreground">{cat.title}</h3>
-              <p className="mt-1 text-xs leading-5 text-muted-foreground">{cat.description}</p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {cat.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-full border border-border/80 bg-background/40 px-2.5 py-1.5 text-[11px] font-medium text-muted-foreground transition-colors duration-300 hover:border-primary/30 hover:text-primary"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-            );
-          })}
         </div>
-        {skillGroups.length === 0 && (
-          <p className="mt-10 rounded-2xl border border-border/70 bg-background/30 p-6 text-sm text-muted-foreground" role="status">
-            No skill groups are currently published.
-          </p>
+
+        {matrix.length > 0 ? (
+          <>
+            <div
+              role="tablist"
+              aria-label="Filter capability groups"
+              className="mt-8 flex flex-wrap gap-2"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={selectedGroup === "all"}
+                onClick={() => setSelectedGroup("all")}
+                className={`min-h-[44px] rounded-full border px-4 text-xs font-semibold transition-colors ${
+                  selectedGroup === "all"
+                    ? "border-accent bg-accent text-accent-foreground"
+                    : "border-border-strong bg-surface text-secondary-foreground hover:border-foreground hover:text-foreground"
+                }`}
+              >
+                All groups ({matrix.length})
+              </button>
+              {matrix.map((group) => {
+                const active = selectedGroup === group.title;
+                return (
+                  <button
+                    key={group.title}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setSelectedGroup(group.title)}
+                    className={`min-h-[44px] rounded-full border px-4 text-xs font-semibold transition-colors ${
+                      active
+                        ? "border-accent bg-accent text-accent-foreground"
+                        : "border-border-strong bg-surface text-secondary-foreground hover:border-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {group.title}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-8 divide-y divide-border border-y border-border">
+              {visibleGroups.map((group, groupIndex) => (
+                <div
+                  key={group.title}
+                  className="grid gap-5 py-7 lg:grid-cols-12 lg:gap-8"
+                >
+                  <div className="lg:col-span-4">
+                    <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                      GROUP {String(groupIndex + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="mt-1.5 text-lg font-semibold text-foreground">{group.title}</h3>
+                    <p className="mt-1.5 text-sm text-secondary-foreground">{group.description}</p>
+                  </div>
+
+                  <div className="flex flex-wrap content-start gap-2.5 lg:col-span-8">
+                    {group.entries.map((entry) =>
+                      entry.matchedProjects.length > 0 ? (
+                        <Link
+                          key={entry.name}
+                          to={`/projects/${entry.matchedProjects[0].slug}`}
+                          title={`Used in ${entry.matchedProjects.map((p) => p.title).join(", ")}`}
+                          className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-border-strong bg-surface px-3.5 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                        >
+                          <span>{entry.name}</span>
+                          <span className="rounded-sm bg-subtle px-1.5 py-0.5 font-mono text-[11px] text-accent tabular-nums">
+                            {entry.matchedProjects.length} {entry.matchedProjects.length === 1 ? "project" : "projects"}
+                          </span>
+                        </Link>
+                      ) : (
+                        <span
+                          key={entry.name}
+                          className="inline-flex min-h-[44px] items-center rounded-md border border-border bg-subtle px-3.5 text-sm font-medium text-secondary-foreground"
+                        >
+                          {entry.name}
+                        </span>
+                      ),
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        ) : (
+          <div
+            role="status"
+            className="mt-8 rounded-lg border border-border bg-surface p-6 text-sm text-secondary-foreground"
+          >
+            <p className="font-semibold text-foreground">No skill groups are currently published.</p>
+            <p className="mt-1">Check back once capability groups are published in the CMS.</p>
+          </div>
         )}
       </div>
     </section>

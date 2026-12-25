@@ -1,9 +1,0 @@
-unit: portfolio-home
-bindings:
-  - type: route-declaration
-    name: "React Router path /"
-    source_loc: "src/App.tsx:20"
-    target: "Index page"
-    must_appear_in_target: true
-    notes: "Existing public SPA entry route."
-runtime_config: []

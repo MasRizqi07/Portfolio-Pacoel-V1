@@ -3,11 +3,11 @@ import { defaultPortfolioContent } from "@/content/portfolio-defaults";
 import { sanityConfig, sanityConfigurationError } from "./sanity-client";
 import type { PortfolioContent } from "./content-types";
 
-type PortfolioContentState =
-  | { status: "unconfigured"; data: PortfolioContent }
-  | { status: "loading"; data: PortfolioContent }
-  | { status: "ready"; data: PortfolioContent }
-  | { status: "error"; data: PortfolioContent; error: Error };
+export type PortfolioContentState =
+  | { status: "unconfigured"; data: PortfolioContent; retry?: () => void }
+  | { status: "loading"; data: PortfolioContent; retry?: () => void }
+  | { status: "ready"; data: PortfolioContent; retry: () => void }
+  | { status: "error"; data: PortfolioContent; error: Error; retry?: () => void };
 
 export const usePortfolioContent = (): PortfolioContentState => {
   const query = useQuery({
@@ -21,6 +21,10 @@ export const usePortfolioContent = (): PortfolioContentState => {
     retry: 1,
   });
 
+  const retry = () => {
+    void query.refetch();
+  };
+
   if (sanityConfigurationError) {
     return { status: "error", data: defaultPortfolioContent, error: sanityConfigurationError };
   }
@@ -32,11 +36,12 @@ export const usePortfolioContent = (): PortfolioContentState => {
       status: "error",
       data: query.data ?? defaultPortfolioContent,
       error: query.error,
+      retry,
     };
   }
   if (query.isPending) {
-    return { status: "loading", data: defaultPortfolioContent };
+    return { status: "loading", data: defaultPortfolioContent, retry };
   }
 
-  return { status: "ready", data: query.data };
+  return { status: "ready", data: query.data, retry };
 };

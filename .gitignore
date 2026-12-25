@@ -31,3 +31,5 @@ cms/.env.*
 *.njsproj
 *.sln
 *.sw?
+
+jadwalin/

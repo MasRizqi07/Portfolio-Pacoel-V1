@@ -26,9 +26,27 @@ export const siteSettingsSchema = defineType({
     requiredText("displayName", "Display name", 100),
     requiredText("role", "Role", 100),
     requiredText("location", "Location", 100),
+    defineField({
+      name: "availabilityStatus",
+      title: "Availability status",
+      type: "string",
+      validation: (Rule) => Rule.max(120),
+    }),
     requiredText("heroEyebrow", "Hero eyebrow", 120),
     requiredText("heroHeadline", "Hero headline", 180),
     requiredLongText("heroDescription", "Hero introduction", 500),
+    defineField({
+      name: "heroPrimaryCta",
+      title: "Hero primary CTA label",
+      type: "string",
+      validation: (Rule) => Rule.max(60),
+    }),
+    defineField({
+      name: "heroSecondaryCta",
+      title: "Hero secondary CTA label",
+      type: "string",
+      validation: (Rule) => Rule.max(60),
+    }),
     defineField({
       name: "profilePhoto",
       title: "Profile photo",
@@ -66,6 +84,19 @@ export const siteSettingsSchema = defineType({
     requiredText("philosophyHeading", "Philosophy heading", 180),
     requiredLongText("philosophyDescription", "Philosophy introduction", 500),
     highlightArray("principles", "Principles", 1, 8),
+    defineField({
+      name: "notesHeading",
+      title: "Engineering notes heading",
+      type: "string",
+      validation: (Rule) => Rule.max(180),
+    }),
+    defineField({
+      name: "notesDescription",
+      title: "Engineering notes introduction",
+      type: "text",
+      rows: 3,
+      validation: (Rule) => Rule.max(500),
+    }),
     requiredText("contactHeading", "Contact heading", 180),
     requiredLongText("contactDescription", "Contact introduction", 500),
     defineField({

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { defaultProjects } from "@/content/portfolio-defaults";
+import { defaultEngineeringNotes, defaultProjects } from "@/content/portfolio-defaults";
 import { normalizePortfolioResponse, portfolioQuery } from "@/features/portfolio-content/portfolio-query";
-import { projectSchema, skillGroupSchema } from "@/features/portfolio-content/content-types";
+import { engineeringNoteSchema, projectSchema, skillGroupSchema } from "@/features/portfolio-content/content-types";
 import { orderField, visibleField } from "../../cms/schemas/shared";
 
 describe("portfolio CMS content schemas", () => {
@@ -23,6 +23,25 @@ describe("portfolio CMS content schemas", () => {
         order: -1,
       }).success,
     ).toBe(false);
+  });
+
+  it("rejects invalid note publish dates and duplicate note slugs", () => {
+    expect(
+      engineeringNoteSchema.safeParse({
+        ...defaultEngineeringNotes[0],
+        publishedAt: "20-12-2026",
+      }).success,
+    ).toBe(false);
+
+    expect(() =>
+      normalizePortfolioResponse({
+        settings: null,
+        projects: [],
+        experiences: [],
+        skillGroups: [],
+        notes: [defaultEngineeringNotes[0], defaultEngineeringNotes[0]],
+      }),
+    ).toThrow(/unique/i);
   });
 
   it("requires unique project slugs and filters unpublished records", () => {

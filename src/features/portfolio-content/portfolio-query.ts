@@ -4,27 +4,35 @@ import { sanityConfig } from "./sanity-client";
 
 export const portfolioQuery = `{
   "settings": *[_type == "siteSettings" && _id == "siteSettings"][0] {
-    displayName, role, location, heroEyebrow, heroHeadline, heroDescription,
+    displayName, role, location, availabilityStatus, heroEyebrow, heroHeadline, heroDescription,
+    heroPrimaryCta, heroSecondaryCta,
     aboutHeading, aboutIntro, aboutDetail, "highlights": highlights[]{label, description},
     skillsHeading, skillsDescription, projectsHeading, projectsDescription,
     experienceHeading, philosophyHeading, philosophyDescription,
     "principles": principles[]{label, description},
+    notesHeading, notesDescription,
     contactHeading, contactDescription, contactEmail, "socialLinks": socialLinks[]{label, href},
     metaTitle, metaDescription,
     "profileImageAssetId": profilePhoto.asset->_id,
     "profileImageAlt": profilePhoto.alt
   },
   "projects": *[_type == "project" && visible != false] | order(order asc, _id asc)[0...20] {
-    title, "slug": slug.current, description, category, "technologies": technologies[],
+    title, "slug": slug.current, featured, statusLabel, year, role, description, category,
+    "technologies": technologies[], problemStatement, architectureSummary,
+    "keyDecisions": keyDecisions[]{title, rationale},
+    "evidenceNotes": evidenceNotes[],
     order, repositoryUrl, websiteUrl, adminPreviewUrl,
     "imageAssetId": cover.asset->_id,
     "imageAlt": cover.alt
   },
   "experiences": *[_type == "experience" && visible != false] | order(order asc, _id asc)[0...20] {
-    title, organization, dateLabel, description, order
+    title, organization, kind, dateLabel, description, "highlights": highlights[], order
   },
   "skillGroups": *[_type == "skillGroup" && visible != false] | order(order asc, _id asc)[0...12] {
     title, description, "skills": skills[], order
+  },
+  "notes": *[_type == "note" && visible != false] | order(publishedAt desc, order asc, _id asc)[0...20] {
+    title, "slug": slug.current, summary, publishedAt, "topics": topics[], "body": body[], order
   }
 }`;
 
@@ -58,6 +66,7 @@ export const normalizePortfolioResponse = (
     })),
     experiences: content.experiences,
     skillGroups: content.skillGroups,
+    notes: content.notes,
   };
 };
 

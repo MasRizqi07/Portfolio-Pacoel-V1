@@ -1,8 +1,4 @@
-import { motion } from "framer-motion";
-import { ArrowUpRight, Code2, Compass, Target } from "lucide-react";
 import type { SiteSettings } from "@/features/portfolio-content/content-types";
-
-const highlightIcons = [Code2, Compass, Target];
 
 interface AboutSectionProps {
   settings: SiteSettings;
@@ -10,58 +6,50 @@ interface AboutSectionProps {
 
 const AboutSection = ({ settings }: AboutSectionProps) => {
   return (
-    <section id="about" className="section-padding">
-      <div className="container-narrow">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6 }}
-          >
-            <p className="eyebrow"><span className="size-1.5 rounded-full bg-primary" /> A little about me</p>
-            <h2 className="section-title max-w-md">{settings.aboutHeading}</h2>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="space-y-5 lg:pt-8"
-          >
-            <p className="text-lg leading-8 text-muted-foreground">
+    <section id="about" aria-labelledby="about-heading" className="section-band">
+      <div className="monograph-container">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="min-w-0 lg:col-span-5">
+            <p className="section-index">03 / PROFILE &amp; APPROACH</p>
+            <h2 id="about-heading" className="display-section mt-3 text-foreground">
+              {settings.aboutHeading}
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-secondary-foreground">
               {settings.aboutIntro}
             </p>
-            <p className="leading-7 text-muted-foreground">
+            <p className="mt-4 text-base leading-relaxed text-secondary-foreground">
               {settings.aboutDetail}
             </p>
-            <a href="#experience" className="group inline-flex items-center gap-2 pt-2 text-sm font-semibold text-primary">
-              A bit more about my journey <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-          </motion.div>
-        </div>
+            <div className="mt-6">
+              <a
+                href="#experience"
+                className="inline-flex min-h-[44px] items-center text-sm font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+              >
+                Review track and leadership
+              </a>
+            </div>
+          </div>
 
-        <div className="mt-16 grid gap-4 sm:grid-cols-3">
-          {settings.highlights.map((item, i) => {
-            const Icon = highlightIcons[i % highlightIcons.length];
-            return (
-            <motion.article
-              key={item.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="glass-card glow-hover group p-6 sm:p-7"
-            >
-              <div className="mb-9 grid size-11 place-items-center rounded-2xl border border-primary/15 bg-primary/[0.08] text-primary transition-transform duration-300 group-hover:rotate-[-5deg] group-hover:scale-105">
-                <Icon size={20} />
-              </div>
-              <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">{item.label}</h3>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p>
-            </motion.article>
-            );
-          })}
+          <div className="min-w-0 lg:col-span-7">
+            <ol className="divide-y divide-border border-y border-border">
+              {settings.highlights.map((item, index) => (
+                <li
+                  key={item.label}
+                  className="grid gap-3 py-6 sm:grid-cols-[3.5rem_1fr] sm:items-baseline sm:gap-6"
+                >
+                  <span className="font-mono text-xs text-accent tabular-nums">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-semibold text-foreground">{item.label}</h3>
+                    <p className="mt-2 max-w-[58ch] text-sm leading-relaxed text-secondary-foreground">
+                      {item.description}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </section>

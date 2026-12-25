@@ -1,4 +1,4 @@
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 import { httpUrlField, orderField, visibleField } from "./shared";
 
 const uniqueProjectSlug = defineField({
@@ -45,6 +45,31 @@ export const projectSchema = defineType({
     }),
     uniqueProjectSlug,
     defineField({
+      name: "featured",
+      title: "Featured flagship case study",
+      type: "boolean",
+      initialValue: false,
+    }),
+    defineField({
+      name: "statusLabel",
+      title: "Project status label",
+      type: "string",
+      description: "Real deployment state such as Active development or Deployed preview.",
+      validation: (Rule) => Rule.max(60),
+    }),
+    defineField({
+      name: "year",
+      title: "Year",
+      type: "string",
+      validation: (Rule) => Rule.max(20),
+    }),
+    defineField({
+      name: "role",
+      title: "Role",
+      type: "string",
+      validation: (Rule) => Rule.max(80),
+    }),
+    defineField({
       name: "description",
       title: "Project summary",
       type: "text",
@@ -63,6 +88,54 @@ export const projectSchema = defineType({
       type: "array",
       of: [{ type: "string" }],
       validation: (Rule) => Rule.max(16),
+    }),
+    defineField({
+      name: "problemStatement",
+      title: "Problem statement",
+      type: "text",
+      rows: 4,
+      validation: (Rule) => Rule.max(1200),
+    }),
+    defineField({
+      name: "architectureSummary",
+      title: "Architecture summary",
+      type: "text",
+      rows: 4,
+      validation: (Rule) => Rule.max(1400),
+    }),
+    defineField({
+      name: "keyDecisions",
+      title: "Key engineering decisions",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "object",
+          fields: [
+            defineField({
+              name: "title",
+              title: "Decision title",
+              type: "string",
+              validation: (Rule) => Rule.required().min(2).max(120),
+            }),
+            defineField({
+              name: "rationale",
+              title: "Rationale",
+              type: "text",
+              rows: 3,
+              validation: (Rule) => Rule.required().min(10).max(500),
+            }),
+          ],
+          preview: { select: { title: "title", subtitle: "rationale" } },
+        }),
+      ],
+      validation: (Rule) => Rule.max(8),
+    }),
+    defineField({
+      name: "evidenceNotes",
+      title: "Verified evidence and boundaries",
+      type: "array",
+      of: [defineArrayMember({ type: "string" })],
+      validation: (Rule) => Rule.max(8),
     }),
     httpUrlField("repositoryUrl", "Source repository"),
     httpUrlField("websiteUrl", "Public website"),

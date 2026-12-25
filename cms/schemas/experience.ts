@@ -1,4 +1,4 @@
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 import { orderField, visibleField } from "./shared";
 
 export const experienceSchema = defineType({
@@ -19,6 +19,19 @@ export const experienceSchema = defineType({
       validation: (Rule) => Rule.max(120),
     }),
     defineField({
+      name: "kind",
+      title: "Track category",
+      type: "string",
+      options: {
+        list: [
+          { title: "Engineering", value: "engineering" },
+          { title: "Leadership", value: "leadership" },
+          { title: "Education", value: "education" },
+        ],
+      },
+      initialValue: "engineering",
+    }),
+    defineField({
       name: "dateLabel",
       title: "Date label",
       type: "string",
@@ -31,6 +44,13 @@ export const experienceSchema = defineType({
       type: "text",
       rows: 4,
       validation: (Rule) => Rule.required().min(10).max(700),
+    }),
+    defineField({
+      name: "highlights",
+      title: "Key responsibilities or outcomes",
+      type: "array",
+      of: [defineArrayMember({ type: "string" })],
+      validation: (Rule) => Rule.max(6),
     }),
     orderField,
     visibleField,

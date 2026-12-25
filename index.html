@@ -3,21 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0d111b" />
-    <title>Achmad Rizqi Mubarok — Software Engineer</title>
-    <meta name="description" content="Portfolio of Achmad Rizqi Mubarok, a software engineer and informatics engineering student building thoughtful, scalable web experiences in Surabaya, Indonesia." />
+    <meta name="theme-color" content="#F7F5F0" />
+    <title>Achmad Rizqi Mubarok | Software Engineer (Pacoel.dev)</title>
+    <meta
+      name="description"
+      content="Portfolio and technical case studies of Achmad Rizqi Mubarok (Pacoel), a software engineer and Informatics Engineering student at ITATS Surabaya."
+    />
     <meta name="author" content="Achmad Rizqi Mubarok" />
     <meta name="robots" content="index, follow" />
 
-    <meta property="og:title" content="Achmad Rizqi Mubarok — Software Engineer" />
-    <meta property="og:description" content="Thoughtful, scalable web experiences from idea to interface." />
+    <meta property="og:title" content="Achmad Rizqi Mubarok | Software Engineer (Pacoel.dev)" />
+    <meta
+      property="og:description"
+      content="Full-stack web applications, architecture notes, and verified case studies built in Surabaya, Indonesia."
+    />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
 
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:site" content="@paacool07" />
-    <meta name="twitter:title" content="Achmad Rizqi Mubarok — Software Engineer" />
-    <meta name="twitter:description" content="Thoughtful, scalable web experiences from idea to interface." />
+    <meta name="twitter:title" content="Achmad Rizqi Mubarok | Software Engineer (Pacoel.dev)" />
+    <meta
+      name="twitter:description"
+      content="Full-stack web applications, architecture notes, and verified case studies built in Surabaya, Indonesia."
+    />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("pacoel-theme");
+          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = stored === "dark" || stored === "light" ? stored : prefersDark ? "dark" : "light";
+          if (theme === "dark") {
+            document.documentElement.classList.add("dark");
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute("content", "#111210");
+          }
+        } catch (_err) {
+          /* Ignore storage restrictions in private browsing. */
+        }
+      })();
+    </script>
   </head>
 
   <body>

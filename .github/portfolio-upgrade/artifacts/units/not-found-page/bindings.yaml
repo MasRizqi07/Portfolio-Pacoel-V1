@@ -1,9 +1,0 @@
-unit: not-found-page
-bindings:
-  - type: route-declaration
-    name: "React Router catch-all path *"
-    source_loc: "src/App.tsx:21"
-    target: "NotFound page"
-    must_appear_in_target: true
-    notes: "Keep catch-all route after the concrete home route."
-runtime_config: []
